@@ -31,6 +31,22 @@ Edit the `SETTINGS` block at the top of the file.
 | `--ib-gap` | Space around the chat screen |
 | `--ib-scanlines` | `0` turns scanlines off, `0.06` is heavy |
 | `--ib-glow` | `0` turns glow off |
+| `--ib-boot` | Length of the startup sequence. `0s` skips it |
+| `--ib-boot-log` | The startup text. `\A` starts a new line |
+| `--ib-city` | Strength of the skyline and traffic. `0` hides both |
+
+The large wordmark in the startup sequence is drawn, so changing `--ib-name` does not change it.
+
+## Motion
+
+- **Launch:** the wordmark breaks in two and the hatch opens.
+- **Servers and buttons:** the cut corners flip on hover, like a latch.
+- **Channels:** the row powers on, the name decrypts and the chat tunes in.
+- **Messages:** the newest one transmits in. Mentions roll their hazard tape.
+- **Message box:** a current runs round the edge when you click into it.
+- **Always on:** a drifting city with traffic behind the chat, and a packet crossing the top wire.
+
+The always-on effects pause when Discord is not the focused window. All animation turns off with Reduced Motion, in Discord or in your system settings.
 
 ## If a Discord update breaks something
 
