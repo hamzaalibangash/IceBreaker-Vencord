@@ -1,7 +1,7 @@
 /**
  * @name Icebreaker
  * @description A cyberdeck for Discord. Red is the chassis, cyan is live, yellow needs you.
- * @version 2.0.0
+ * @version 2.1.0
  * @author wildnutbuster
  */
 
@@ -273,7 +273,7 @@
   --scrollbar-auto-track: transparent !important;
 }
 
-::selection {
+:root::selection {
   background: var(--ib-cyan);
   color: #04181a;
 }
@@ -298,7 +298,6 @@ textarea {
    Borders follow the cut. Clients without corner-shape get small round corners.
    ========================================================================== */
 
-[class*="sidebarList_"],
 [class*="panels_"],
 [class*="channelTextArea_"],
 [class*="embedFull_"],
@@ -317,7 +316,6 @@ textarea {
 }
 
 @supports not (corner-shape: bevel) {
-  [class*="sidebarList_"],
   [class*="panels_"],
   [class*="channelTextArea_"],
   [class*="embedFull_"],
@@ -360,7 +358,7 @@ textarea {
 /* Drop Discord's rounded mask, cut the icon itself instead */
 [class*="blobContainer_"] foreignObject,
 [data-list-item-id^="guildsnav___"] foreignObject,
-foreignObject:has(> [data-list-item-id^="guildsnav___"]) {
+[class*="guilds_"] foreignObject {
   mask: none !important;
 }
 
@@ -407,6 +405,20 @@ foreignObject:has(> [data-list-item-id^="guildsnav___"]) {
 [class*="sidebarList_"] {
   background: var(--ib-hull) !important;
   border: 1px solid var(--ib-line) !important;
+  border-radius: 0 !important;
+}
+
+/* Cut corner as a cover, for the same reason as the chat screen below */
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:not([class*="channelListHidden_"])::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  width: var(--ib-cut);
+  height: var(--ib-cut);
+  pointer-events: none;
+  background: linear-gradient(45deg, transparent calc(50% - 1.6px), var(--ib-line-strong) calc(50% - 1px) calc(50% - 0.4px), var(--ib-void) calc(50% + 0.2px));
 }
 
 /* Inner panes paint their own background, let the hull show instead */
@@ -472,10 +484,39 @@ foreignObject:has(> [data-list-item-id^="guildsnav___"]) {
 
 [class*="base_"] > [class*="content_"] > [class*="page_"] > div {
   border: 1px solid var(--ib-line-strong);
-  border-radius: 0 calc(var(--ib-cut) * 1.6) 0 var(--ib-cut);
-  corner-shape: bevel;
-  overflow: hidden;
+  border-radius: 0;
   box-shadow: 0 0 calc(22px * var(--ib-glow)) color-mix(in srgb, var(--ib-red) 16%, transparent);
+}
+
+/* The screen's cut corners are two small covers. Clipping the whole screen to
+   that shape would make the GPU mask every scrolled frame. */
+[class*="base_"] > [class*="content_"] > [class*="page_"] {
+  position: relative;
+}
+
+[class*="base_"] > [class*="content_"] > [class*="page_"]::before,
+[class*="base_"] > [class*="content_"] > [class*="page_"]::after {
+  --cover: transparent calc(50% - 1.6px), var(--ib-line-strong) calc(50% - 1px) calc(50% - 0.4px), var(--ib-void) calc(50% + 0.2px);
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+[class*="base_"] > [class*="content_"] > [class*="page_"]::before {
+  top: 0;
+  right: var(--ib-gap);
+  width: calc(var(--ib-cut) * 1.6);
+  height: calc(var(--ib-cut) * 1.6);
+  background: linear-gradient(45deg, var(--cover));
+}
+
+[class*="base_"] > [class*="content_"] > [class*="page_"]::after {
+  bottom: var(--ib-gap);
+  left: var(--ib-gap);
+  width: var(--ib-cut);
+  height: var(--ib-cut);
+  background: linear-gradient(225deg, var(--cover));
 }
 
 [class*="page_"] [class*="chat_"] {
@@ -576,7 +617,6 @@ img[class*="avatar_"][class*="clickable_"],
 [class*="channelTextArea_"] {
   background: var(--ib-plate) !important;
   border: 1px solid var(--ib-line-strong) !important;
-  transition: border-color 0.12s, box-shadow 0.12s;
 }
 
 [class*="channelTextArea_"]:focus-within {
@@ -636,7 +676,10 @@ foreignObject[mask*="svg-mask-avatar"] img {
 }
 
 [class*="menu_"] [class*="colorDefault_"][class*="focused_"],
-[class*="menu_"] [class*="colorDefault_"][class*="focused_"] :not(path, circle, rect) {
+[class*="colorDefault_"][class*="focused_"] [class*="label_"],
+[class*="colorDefault_"][class*="focused_"] [class*="subtext_"],
+[class*="colorDefault_"][class*="focused_"] [class*="hint_"],
+[class*="colorDefault_"][class*="focused_"] [class*="icon_"] {
   color: #04181a !important;
 }
 
@@ -648,7 +691,7 @@ foreignObject[mask*="svg-mask-avatar"] img {
 [class*="menu_"] [class*="label_"],
 [class*="membersWrap_"] [class*="subText_"],
 [class*="membersWrap_"] [class*="name_"],
-[class*="panels_"] [class*="nameTag_"] > * {
+[class*="nameTag_"] > div {
   line-height: 1.35 !important;
 }
 
@@ -690,29 +733,21 @@ foreignObject[mask*="svg-mask-avatar"] img {
 
 
 /* ==========================================================================
-   FOCUS AND SCROLLBARS
+   KEYBOARD FOCUS
    ========================================================================== */
 
 .keyboard-mode :focus-visible {
   outline-color: var(--ib-cyan) !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: var(--ib-line-strong) !important;
-  border-radius: 0 !important;
-}
-
-::-webkit-scrollbar-track {
-  background-color: transparent !important;
-  border-color: transparent !important;
-}
-
-
 /* ==========================================================================
    MOTION: the signal path
    Launch opens the hatch. Picking a server flips its latch, picking a channel
-   powers its row, new messages transmit in. The city never stops.
-   Ambient loops pause when Discord is not the focused window.
+   powers its row, new messages transmit in, coming back to the window wakes
+   the deck. Nothing loops, so an idle Discord costs nothing extra.
+
+   Keep it fast: animate only opacity, translate and scale. Anything else
+   (clip-path, filter, shadows, gradients) repaints on every frame.
    ========================================================================== */
 
 /* --- Depth 0: the city behind the chat ----------------------------------- */
@@ -733,27 +768,26 @@ foreignObject[mask*="svg-mask-avatar"] img {
 
 [class*="chatContent_"]::before {
   bottom: 0;
-  width: calc(100% + 1600px);
+  width: 100%;
   height: 300px;
   opacity: var(--ib-city);
   background: linear-gradient(color-mix(in srgb, var(--ib-red) 45%, var(--ib-cyan)), var(--ib-red) 60%);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' width='1600' height='300'%3E%3Cpath opacity='0.16' d='M0 300V149h74l16 16V300zM90 300V160h54l16 16V300zM160 300V85h54l16 16V300zM230 300V153h34l16 16V300zM280 300V119h104l16 16V300zM400 300V172h54l16 16V300zM470 300V155h34l16 16V300zM520 300V127h34l16 16V300zM570 300V89h54l16 16V300zM640 300V126h54l16 16V300zM710 300V167h104l16 16V300zM830 300V149h74l16 16V300zM920 300V179h34l16 16V300zM970 300V122h74l16 16V300zM1060 300V164h104l16 16V300zM1180 300V166h54l16 16V300zM1250 300V180h34l16 16V300zM1300 300V101h54l16 16V300zM1370 300V114h104l16 16V300zM1490 300V178h34l16 16V300zM1540 300V95h44l16 16V300z'/%3E%3Cpath opacity='0.3' d='M0 300V253l14 -14h86V300zM77 239v-44h2v60h-2zM100 300V201l14 -14h46V300zM160 300V243l14 -14h66V300zM181 229v-45h2v60h-2zM240 300V178l14 -14h66V300zM285 164v-23h2v60h-2zM330 300V178l14 -14h46V300zM414 300V213l14 -14h66V300zM504 300V202l14 -14h126V300zM654 300V222l14 -14h86V300zM754 300V217l14 -14h66V300zM834 300V251l14 -14h86V300zM934 300V210l14 -14h126V300zM1022 196v-22h2v60h-2zM1098 300V185l14 -14h86V300zM1222 300V198l14 -14h126V300zM1372 300V251l14 -14h66V300zM1421 237v-20h2v60h-2zM1452 300V216l14 -14h126V300zM1592 300V181h8V300z'/%3E%3Cpath opacity='1' d='M10 257h6v3h-6zM46 257h6v3h-6zM10 269h6v3h-6zM34 269h6v3h-6zM134 229h6v3h-6zM110 241h6v3h-6zM122 253h6v3h-6zM146 253h6v3h-6zM110 289h6v3h-6zM218 259h6v3h-6zM218 271h6v3h-6zM182 283h6v3h-6zM194 283h6v3h-6zM206 283h6v3h-6zM218 283h6v3h-6zM250 182h6v3h-6zM274 206h6v3h-6zM250 218h6v3h-6zM286 254h6v3h-6zM298 254h6v3h-6zM250 290h6v3h-6zM274 290h6v3h-6zM364 182h6v3h-6zM340 194h6v3h-6zM340 206h6v3h-6zM364 206h6v3h-6zM364 218h6v3h-6zM376 218h6v3h-6zM340 230h6v3h-6zM364 230h6v3h-6zM376 254h6v3h-6zM340 278h6v3h-6zM364 290h6v3h-6zM448 229h6v3h-6zM460 241h6v3h-6zM472 265h6v3h-6zM424 277h6v3h-6zM574 206h6v3h-6zM526 218h6v3h-6zM538 218h6v3h-6zM622 218h6v3h-6zM538 230h6v3h-6zM586 230h6v3h-6zM514 242h6v3h-6zM538 242h6v3h-6zM610 242h6v3h-6zM550 254h6v3h-6zM562 254h6v3h-6zM562 266h6v3h-6zM610 266h6v3h-6zM550 278h6v3h-6zM574 278h6v3h-6zM586 278h6v3h-6zM598 290h6v3h-6zM700 226h6v3h-6zM712 226h6v3h-6zM688 238h6v3h-6zM700 262h6v3h-6zM736 262h6v3h-6zM664 274h6v3h-6zM676 274h6v3h-6zM688 274h6v3h-6zM776 221h6v3h-6zM788 221h6v3h-6zM776 245h6v3h-6zM776 269h6v3h-6zM800 269h6v3h-6zM916 255h6v3h-6zM856 267h6v3h-6zM880 267h6v3h-6zM904 267h6v3h-6zM844 279h6v3h-6zM904 291h6v3h-6zM1028 214h6v3h-6zM968 226h6v3h-6zM1028 226h6v3h-6zM956 238h6v3h-6zM1028 238h6v3h-6zM944 250h6v3h-6zM968 250h6v3h-6zM944 274h6v3h-6zM968 274h6v3h-6zM1028 274h6v3h-6zM1016 286h6v3h-6zM1108 189h6v3h-6zM1180 213h6v3h-6zM1144 225h6v3h-6zM1132 237h6v3h-6zM1120 249h6v3h-6zM1132 249h6v3h-6zM1168 249h6v3h-6zM1108 261h6v3h-6zM1132 273h6v3h-6zM1156 273h6v3h-6zM1168 273h6v3h-6zM1180 273h6v3h-6zM1144 285h6v3h-6zM1156 285h6v3h-6zM1244 202h6v3h-6zM1280 202h6v3h-6zM1292 202h6v3h-6zM1316 202h6v3h-6zM1340 202h6v3h-6zM1244 214h6v3h-6zM1268 214h6v3h-6zM1292 214h6v3h-6zM1304 214h6v3h-6zM1328 214h6v3h-6zM1328 226h6v3h-6zM1340 226h6v3h-6zM1232 238h6v3h-6zM1244 238h6v3h-6zM1268 238h6v3h-6zM1244 250h6v3h-6zM1268 250h6v3h-6zM1328 250h6v3h-6zM1340 250h6v3h-6zM1244 262h6v3h-6zM1316 262h6v3h-6zM1268 274h6v3h-6zM1304 274h6v3h-6zM1328 274h6v3h-6zM1244 286h6v3h-6zM1268 286h6v3h-6zM1280 286h6v3h-6zM1304 286h6v3h-6zM1328 286h6v3h-6zM1418 267h6v3h-6zM1382 279h6v3h-6zM1406 279h6v3h-6zM1394 291h6v3h-6zM1462 232h6v3h-6zM1570 232h6v3h-6zM1474 244h6v3h-6zM1546 256h6v3h-6zM1558 268h6v3h-6zM1546 280h6v3h-6z'/%3E%3C/svg%3E") left bottom / 1600px 300px repeat-x;
 }
 
-/* --- Depth 1: traffic between the towers ---------------------------------- */
+/* --- Depth 1: traffic between the towers. Parked off-screen until it runs --- */
 
 [class*="chatContent_"]::after {
   bottom: 110px;
-  width: calc(100% + 1400px);
+  width: 1400px;
   height: 130px;
-  opacity: calc(var(--ib-city) * 2.4);
+  opacity: 0;
   background:
     linear-gradient(270deg, transparent, var(--ib-cyan)) 120px 18px / 90px 2px,
     linear-gradient(270deg, transparent, var(--ib-cyan)) 900px 26px / 46px 2px,
     linear-gradient(270deg, transparent, var(--ib-yellow)) 520px 74px / 64px 2px,
     linear-gradient(270deg, transparent, var(--ib-red)) 1180px 108px / 120px 2px;
   background-repeat: no-repeat;
-  mask: linear-gradient(#000, #000);
 }
 
 /* Discord fades the bottom of the chat to a flat colour, which hides the city */
@@ -790,93 +824,97 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 
 /* --- Keyframes -------------------------------------------------------------- */
 
-@keyframes ib-drift { to { transform: translateX(-1600px); } }
-
 @keyframes ib-traffic {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-1400px); }
+  from { opacity: calc(var(--ib-city) * 2.4); translate: 100vw 0; }
+  to   { opacity: calc(var(--ib-city) * 2.4); translate: -1400px 0; }
 }
+
+/* Kept apart from the movement: visibility would drag it off the GPU */
+@keyframes ib-show { from, to { visibility: visible; } }
 
 /* A hatch with a stepped seam. The wordmark sits across it and breaks in two. */
 @keyframes ib-hatch-top {
-  0%, 60%   { visibility: visible; transform: none; animation-timing-function: steps(1); }
+  0%, 60%   { transform: none; animation-timing-function: steps(1); }
   30%       { transform: translateX(-10px); animation-timing-function: steps(1); }
   32%       { transform: translateX(6px); animation-timing-function: steps(1); }
   34%       { transform: none; }
   70%       { transform: translate(-6px, -8px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
-  100%      { visibility: visible; transform: translate(-6px, -60%); }
+  100%      { transform: translate(-6px, -60%); }
 }
 
 @keyframes ib-hatch-bottom {
-  0%, 60%   { visibility: visible; transform: none; animation-timing-function: steps(1); }
+  0%, 60%   { transform: none; animation-timing-function: steps(1); }
   30%       { transform: translateX(10px); animation-timing-function: steps(1); }
   32%       { transform: translateX(-4px); animation-timing-function: steps(1); }
   34%       { transform: none; }
   70%       { transform: translate(6px, 8px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
-  100%      { visibility: visible; transform: translate(6px, 60%); }
+  100%      { transform: translate(6px, 60%); }
 }
 
 @keyframes ib-boot-log {
-  0%        { visibility: visible; clip-path: inset(0 0 100% 0); }
-  8%        { clip-path: inset(0 0 75% 0); }
-  20%       { clip-path: inset(0 0 50% 0); }
-  30%       { clip-path: inset(0 0 25% 0); }
-  46%       { clip-path: inset(0 0 -10% 0); opacity: 1; }
-  88%       { opacity: 1; transform: none; }
-  91%       { opacity: 0.4; transform: translateX(14px); }
-  94%       { opacity: 1; transform: translateX(-6px); }
-  100%      { visibility: visible; clip-path: inset(0); opacity: 0; transform: none; }
+  0%   { visibility: visible; clip-path: inset(0 0 100% 0); }
+  8%   { clip-path: inset(0 0 75% 0); }
+  20%  { clip-path: inset(0 0 50% 0); }
+  30%  { clip-path: inset(0 0 25% 0); }
+  46%  { clip-path: none; opacity: 1; translate: none; }
+  90%  { opacity: 0.4; translate: 14px 0; }
+  94%  { opacity: 1; translate: -6px 0; }
+  100% { visibility: visible; clip-path: none; opacity: 0; }
 }
 
 @keyframes ib-power-row {
-  0%   { clip-path: inset(0 100% 0 0); filter: brightness(3); }
-  60%  { clip-path: inset(0); filter: brightness(1.9); }
-  75%  { filter: brightness(0.7); }
-  100% { clip-path: inset(0); filter: none; }
+  0%   { opacity: 0; translate: -14px 0; }
+  35%  { opacity: 1; translate: 3px 0; }
+  50%  { opacity: 0.35; }
+  65%  { opacity: 1; translate: none; }
+  80%  { opacity: 0.7; }
+  100% { opacity: 1; }
 }
 
+/* A tube switching on: a bright line that opens to full height */
 @keyframes ib-tune-in {
-  0%   { clip-path: inset(49.6% 0); filter: brightness(4); }
-  35%  { clip-path: inset(49% 0); filter: brightness(2.4); }
-  100% { clip-path: inset(0); filter: none; }
+  0%   { opacity: 0.4; scale: 1 0.004; }
+  25%  { opacity: 1; scale: 1 0.01; }
+  100% { opacity: 1; scale: 1; }
 }
 
 @keyframes ib-transmit {
-  0%   { clip-path: inset(0 100% 0 0); transform: translateX(-10px); }
-  70%  { clip-path: inset(0); transform: translateX(3px); }
-  100% { clip-path: inset(0); transform: none; }
+  0%   { opacity: 0; translate: -18px 0; }
+  45%  { opacity: 1; translate: 4px 0; }
+  60%  { opacity: 0.4; }
+  100% { opacity: 1; translate: none; }
 }
 
 @keyframes ib-unfold {
-  0%   { clip-path: inset(0 0 100% 0); }
-  100% { clip-path: inset(0); }
+  from { opacity: 0; translate: 0 -8px; }
+  to   { opacity: 1; translate: none; }
 }
 
 @keyframes ib-open-modal {
-  0%   { clip-path: inset(49% 0 49% 0); filter: brightness(2.5); }
-  100% { clip-path: inset(0); filter: none; }
+  0%   { opacity: 0; scale: 1 0.02; }
+  30%  { opacity: 1; scale: 1 0.04; }
+  100% { opacity: 1; scale: 1; }
 }
 
 @keyframes ib-split {
-  0%, 100% { filter: none; transform: none; }
-  20% { filter: drop-shadow(-3px 0 var(--ib-red)) drop-shadow(3px 0 var(--ib-cyan)); transform: translateX(2px); }
-  45% { filter: drop-shadow(2px 0 var(--ib-red)) drop-shadow(-2px 0 var(--ib-cyan)); transform: translateX(-2px); }
-  70% { filter: drop-shadow(-1px 0 var(--ib-red)) drop-shadow(1px 0 var(--ib-cyan)); transform: none; }
+  0%, 100% { translate: none; opacity: 1; }
+  20% { translate: 4px 0; opacity: 0.55; }
+  45% { translate: -3px 0; opacity: 1; }
+  70% { translate: 1px 0; opacity: 0.75; }
 }
 
 @keyframes ib-label {
-  0%, 95%, 100% { text-shadow: none; transform: none; opacity: 1; }
-  96% { text-shadow: -3px 0 var(--ib-cyan), 3px 0 var(--ib-yellow); transform: translateX(-3px); }
-  97% { text-shadow: 4px 0 var(--ib-cyan); transform: translateX(2px) skewX(-14deg); opacity: 0.6; }
-  98% { text-shadow: -2px 0 var(--ib-yellow); transform: none; opacity: 1; }
+  0%, 100% { translate: none; opacity: 1; }
+  15% { translate: -4px 0; opacity: 0.5; }
+  35% { translate: 3px 0; opacity: 1; }
+  55% { translate: -1px 0; opacity: 0.3; }
+  75% { translate: none; opacity: 1; }
 }
 
 @keyframes ib-packet {
-  0%        { transform: translateX(-160px); }
-  55%, 100% { transform: translateX(100vw); }
+  from { opacity: 1; translate: -160px 0; }
+  to   { opacity: 1; translate: 100vw 0; }
 }
-
-@keyframes ib-tape { to { background-position: 0 -14.142px; } }
 
 @keyframes ib-decrypt {
   0%   { content: "#/%&=+<>*"; clip-path: inset(0); }
@@ -887,16 +925,10 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   100% { content: "%/#0xA1<>"; clip-path: inset(0 0 0 100%); }
 }
 
-@property --ib-trace {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 @keyframes ib-trace {
-  from { --ib-trace: 0deg; opacity: 1; }
-  80%  { opacity: 1; }
-  to   { --ib-trace: 360deg; opacity: 0; }
+  0%   { opacity: 1; scale: 0 1; }
+  60%  { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1; }
 }
 
 /* --- Everything that moves -------------------------------------------------- */
@@ -926,12 +958,12 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 
   :root:not(.reduce-motion) #app-mount::before {
     clip-path: polygon(0 0, 100% 0, 100% 44%, 62% 44%, 56% 54%, 0 54%);
-    animation: ib-hatch-top var(--ib-boot) 1;
+    animation: ib-hatch-top var(--ib-boot) 1, ib-show var(--ib-boot) 1;
   }
 
   :root:not(.reduce-motion) #app-mount::after {
     clip-path: polygon(0 54%, 56% 54%, 62% 44%, 100% 44%, 100% 100%, 0 100%);
-    animation: ib-hatch-bottom var(--ib-boot) 1;
+    animation: ib-hatch-bottom var(--ib-boot) 1, ib-show var(--ib-boot) 1;
   }
 
   :root:not(.reduce-motion) body::before {
@@ -943,10 +975,10 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     font: 500 clamp(12px, 1.1vw, 18px) / 1.7 var(--font-code);
     color: var(--ib-cyan);
     text-shadow: 0 0 calc(12px * var(--ib-glow)) color-mix(in srgb, var(--ib-cyan) 60%, transparent);
-    animation: ib-boot-log calc(var(--ib-boot) * 0.64) linear 1;
+    animation: ib-boot-log calc(var(--ib-boot) * 0.64) steps(1) 1;
   }
 
-  /* 2. Server icon: signal splits as the latch flips */
+  /* 2. Server icon: signal stutters as the latch flips */
   :root:not(.reduce-motion) [data-list-item-id^="guildsnav___"]:hover {
     animation: ib-split 0.28s steps(1) 1;
   }
@@ -954,12 +986,12 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   /* 3. Channel row powers on when it becomes the current one */
   :root:not(.reduce-motion) [class*="sidebarList_"] [class*="modeSelected_"] [class*="link_"],
   :root:not(.reduce-motion) [class*="sidebarList_"] [class*="interactiveSelected_"] {
-    animation: ib-power-row 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+    animation: ib-power-row 0.32s linear 1;
   }
 
   /* 4. The screen tunes in, and the channel name decrypts */
   :root:not(.reduce-motion) [class*="chatContent_"] {
-    animation: ib-tune-in 0.38s cubic-bezier(0.7, 0, 0.2, 1) 1;
+    animation: ib-tune-in 0.26s cubic-bezier(0.7, 0, 0.2, 1) 1;
   }
 
   :root:not(.reduce-motion) [class*="subtitleContainer_"] h1 {
@@ -970,7 +1002,7 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     content: "";
     position: absolute;
     inset: 0;
-    overflow: hidden;
+    contain: strict;
     background: var(--ib-hull);
     color: var(--ib-cyan);
     font-family: var(--font-code);
@@ -979,61 +1011,40 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     animation: ib-decrypt 0.5s steps(1) 1;
   }
 
-  /* 5. The newest message transmits in */
-  :root:not(.reduce-motion) li[id^="chat-messages-"]:nth-last-child(1 of li[id^="chat-messages-"]) {
-    animation: ib-transmit 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+  /* 5. The newest message transmits in. Discord keeps a spacer after it, so
+     this covers the last two places. The older one has already played. */
+  :root:not(.reduce-motion) li[id^="chat-messages-"]:nth-last-child(-n + 2) {
+    animation: ib-transmit 0.28s linear 1;
   }
 
-  /* 6. Mentions: the hazard tape rolls for a few seconds, and again on hover */
-  :root:not(.reduce-motion) [class*="mentioned_"]::before {
-    background-size: 100% 14.142px !important;
-    animation: ib-tape 0.7s linear 8;
-  }
-
-  :root:not(.reduce-motion) [class*="mentioned_"]:hover::before {
-    animation-iteration-count: infinite;
-  }
-
-  /* 7. Composer: a current runs round the edge when you start typing */
+  /* 6. Composer: a current runs along the top edge when you start typing */
   :root:not(.reduce-motion) [class*="channelTextArea_"]:focus-within::after {
     content: "";
     position: absolute;
-    inset: -1px;
-    padding: 2px;
-    border-radius: inherit;
-    corner-shape: inherit;
+    top: -1px;
+    left: 0;
+    right: var(--ib-cut);
+    height: 2px;
     pointer-events: none;
     opacity: 0;
-    background: conic-gradient(from var(--ib-trace), transparent 0 70%, var(--ib-cyan) 92%, #fff 99%, transparent);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: ib-trace 0.9s cubic-bezier(0.4, 0, 0.3, 1) 1;
+    background: linear-gradient(90deg, transparent, var(--ib-cyan) 80%, #fff);
+    transform-origin: left;
+    animation: ib-trace 0.5s cubic-bezier(0.4, 0, 0.3, 1) 1;
   }
 
-  /* 8. Menus unfold, windows open like the screen */
+  /* 7. Menus unfold, windows open like the screen */
   :root:not(.reduce-motion) [class*="menu_"][role="menu"],
   :root:not(.reduce-motion) [class*="autocomplete_"] {
-    animation: ib-unfold 0.16s steps(6) 1;
+    animation: ib-unfold 0.12s ease-out 1;
   }
 
   :root:not(.reduce-motion) [class*="focusLock_"] > [class*="root_"],
   :root:not(.reduce-motion) [class*="user-profile-popout"] {
-    animation: ib-open-modal 0.26s cubic-bezier(0.7, 0, 0.2, 1) 1;
+    animation: ib-open-modal 0.22s cubic-bezier(0.7, 0, 0.2, 1) 1;
   }
 
-  /* 9. Ambient loops: transform only, so they stay on the GPU */
-  :root:not(.reduce-motion) [class*="chatContent_"]::before {
-    animation: ib-drift 260s linear infinite;
-  }
-
-  :root:not(.reduce-motion) [class*="chatContent_"]::after {
-    animation: ib-traffic 22s linear infinite;
-  }
-
-  :root:not(.reduce-motion) [class*="base_"] > [class*="bar_"] > [class*="trailing_"]::before {
-    animation: ib-label 13s steps(1) infinite;
-  }
-
-  /* A packet crosses the top wire of the deck */
+  /* 8. The deck wakes: each time you come back to the window, a packet crosses
+     the top wire, the label stutters and traffic passes through the city. */
   :root:not(.reduce-motion) [class*="base_"] > [class*="bar_"]::after {
     content: "";
     position: absolute;
@@ -1041,15 +1052,21 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     bottom: 0;
     width: 160px;
     height: 2px;
+    opacity: 0;
     pointer-events: none;
     background: linear-gradient(90deg, transparent, var(--ib-cyan));
-    animation: ib-packet 9s cubic-bezier(0.5, 0, 0.5, 1) infinite;
   }
 
-  :root:not(.app-focused) [class*="chatContent_"]::before,
-  :root:not(.app-focused) [class*="chatContent_"]::after,
-  :root:not(.app-focused) [class*="base_"] > [class*="bar_"]::after,
-  :root:not(.app-focused) [class*="base_"] > [class*="bar_"] > [class*="trailing_"]::before {
-    animation-play-state: paused !important;
+  :root.app-focused:not(.reduce-motion) [class*="base_"] > [class*="bar_"]::after {
+    animation: ib-packet 1.6s cubic-bezier(0.5, 0, 0.5, 1) 1;
+  }
+
+  :root.app-focused:not(.reduce-motion) [class*="base_"] > [class*="bar_"] > [class*="trailing_"]::before {
+    animation: ib-label 0.4s steps(1) 1;
+  }
+
+  /* Also runs when a channel opens */
+  :root.app-focused:not(.reduce-motion) [class*="chatContent_"]::after {
+    animation: ib-traffic 5s linear 1;
   }
 }

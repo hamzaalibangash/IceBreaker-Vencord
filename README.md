@@ -42,11 +42,11 @@ The large wordmark in the startup sequence is drawn, so changing `--ib-name` doe
 - **Launch:** the wordmark breaks in two and the hatch opens.
 - **Servers and buttons:** the cut corners flip on hover, like a latch.
 - **Channels:** the row powers on, the name decrypts and the chat tunes in.
-- **Messages:** the newest one transmits in. Mentions roll their hazard tape.
-- **Message box:** a current runs round the edge when you click into it.
-- **Always on:** a drifting city with traffic behind the chat, and a packet crossing the top wire.
+- **Messages:** the newest one transmits in.
+- **Message box:** a current runs along the top edge when you click into it.
+- **Coming back to Discord:** a packet crosses the top wire, the label stutters and traffic passes through the city behind the chat. Traffic also passes when you open a channel.
 
-The always-on effects pause when Discord is not the focused window. All animation turns off with Reduced Motion, in Discord or in your system settings.
+Nothing loops, so the theme does no animation work while Discord sits idle. All animation turns off with Reduced Motion, in Discord or in your system settings.
 
 ## If a Discord update breaks something
 
