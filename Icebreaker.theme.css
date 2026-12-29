@@ -1,0 +1,1055 @@
+/**
+ * @name Icebreaker
+ * @description A cyberdeck for Discord. Red is the chassis, cyan is live, yellow needs you.
+ * @version 2.0.0
+ * @author wildnutbuster
+ */
+
+/* Fonts come from jsDelivr because Vencord's content policy allows it. */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/400-italic.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/500.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/600.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/700.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/700.css");
+
+
+/* ==========================================================================
+   SETTINGS: change these, leave the rest alone
+   ========================================================================== */
+
+:root {
+  /* Signal colours */
+  --ib-red: #ff4654;        /* chassis: frames, wiring, danger */
+  --ib-cyan: #4deaf2;       /* live: selected, links, focus, speaking */
+  --ib-yellow: #f8e73a;     /* needs you: mentions, primary buttons */
+
+  /* Surfaces, back to front */
+  --ib-void: #08060a;       /* behind everything */
+  --ib-hull: #100b10;       /* sidebars, bars */
+  --ib-screen: #0b0a10;     /* the chat screen */
+  --ib-plate: #1a1118;      /* menus, cards, composer */
+  --ib-plate-up: #251720;   /* raised or hovered plates */
+
+  /* Text */
+  --ib-text: #d8e3e6;
+  --ib-text-bright: #f6fbfc;
+  --ib-text-dim: #9c929c;
+
+  /* Type */
+  --ib-font: "Chakra Petch";
+  --ib-font-code: "JetBrains Mono";
+
+  /* Deck */
+  --ib-name: "ICEBREAKER";  /* label in the top bar. Use "" to hide it */
+  --ib-cut: 12px;           /* size of the cut corners. 0px for square */
+  --ib-gap: 8px;            /* space around the chat screen */
+  --ib-scanlines: 0.028;    /* 0 turns scanlines off, 0.06 is heavy */
+  --ib-glow: 1;             /* 0 turns glow off */
+
+  /* Motion */
+  --ib-boot: 2.6s;          /* length of the startup sequence. 0s skips it */
+  --ib-city: 0.3;           /* strength of the skyline and traffic. 0 hides both */
+  --ib-boot-log: "deck power ........ ok\A neural link ....... ok\A tracing route ..... 6 hops\A ice broken. you're in.";
+}
+
+
+/* ==========================================================================
+   COLOUR MAP: points Discord's own variables at the palette
+   Profile cards with a custom theme keep their owner's colours.
+   ========================================================================== */
+
+:root,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-darker:not(.custom-user-profile-theme),
+.theme-midnight:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+  --ib-line: color-mix(in srgb, var(--ib-red) 26%, transparent);
+  --ib-line-strong: color-mix(in srgb, var(--ib-red) 58%, transparent);
+  --ib-line-soft: color-mix(in srgb, var(--ib-red) 14%, transparent);
+
+  --font-primary: var(--ib-font), "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  --font-display: var(--font-primary) !important;
+  --font-headline: var(--font-primary) !important;
+  --font-code: var(--ib-font-code), Menlo, Consolas, monospace !important;
+
+  /* surfaces */
+  --background-base-lowest: var(--ib-void) !important;
+  --background-base-lower: var(--ib-hull) !important;
+  --background-base-low: var(--ib-plate) !important;
+  --background-surface-high: var(--ib-plate) !important;
+  --background-surface-higher: var(--ib-plate) !important;
+  --background-surface-highest: var(--ib-plate-up) !important;
+  --background-code: #06050a !important;
+  --background-brand: #cc2438 !important;
+  --background-feedback-notification: var(--ib-yellow) !important;
+  --background-mod-muted: color-mix(in srgb, var(--ib-red) 5%, transparent) !important;
+  --background-mod-subtle: color-mix(in srgb, var(--ib-red) 9%, transparent) !important;
+  --background-mod-normal: color-mix(in srgb, var(--ib-red) 14%, transparent) !important;
+  --background-mod-strong: color-mix(in srgb, var(--ib-red) 22%, transparent) !important;
+  --chat-background: var(--ib-screen) !important;
+  --chat-background-default: var(--ib-plate) !important;
+  --channeltextarea-background: var(--ib-plate) !important;
+  --custom-channel-members-bg: var(--ib-hull) !important;
+  --modal-background: var(--ib-hull) !important;
+  --modal-footer-background: var(--ib-plate) !important;
+  --card-background-default: var(--ib-plate) !important;
+  --card-border-default: var(--ib-line) !important;
+  --embed-background: var(--ib-plate) !important;
+  --embed-background-alternate: var(--ib-plate-up) !important;
+  --home-background: var(--ib-hull) !important;
+
+  /* Nitro client themes paint through these */
+  --background-gradient-app-frame: var(--ib-void) !important;
+  --background-gradient-lowest: var(--ib-hull) !important;
+  --background-gradient-lower: var(--ib-hull) !important;
+  --background-gradient-low: var(--ib-hull) !important;
+  --background-gradient-chat: transparent !important;
+  --background-gradient-high: var(--ib-plate) !important;
+  --background-gradient-higher: var(--ib-plate) !important;
+  --background-gradient-highest: var(--ib-plate) !important;
+
+  /* lines */
+  --app-frame-border: var(--ib-line) !important;
+  --border-muted: var(--ib-line-soft) !important;
+  --border-subtle: var(--ib-line) !important;
+  --border-normal: var(--ib-line) !important;
+  --border-strong: var(--ib-line-strong) !important;
+  --border-focus: var(--ib-cyan) !important;
+  --spine-default: var(--ib-line-strong) !important;
+
+  /* text */
+  --text-default: var(--ib-text) !important;
+  --text-strong: var(--ib-text-bright) !important;
+  --text-subtle: #bcb8c0 !important;
+  --text-muted: var(--ib-text-dim) !important;
+  --chat-text-muted: var(--ib-text-dim) !important;
+  --text-link: var(--ib-cyan) !important;
+  --text-brand: var(--ib-cyan) !important;
+  --text-feedback-critical: #ff6672 !important;
+  --text-feedback-positive: #5ff0a8 !important;
+  --text-feedback-warning: var(--ib-yellow) !important;
+  --text-feedback-info: var(--ib-cyan) !important;
+  --channels-default: #a9a0aa !important;
+  --channel-icon: color-mix(in srgb, var(--ib-red) 75%, #9c929c) !important;
+
+  /* icons */
+  --icon-default: #c3bcc4 !important;
+  --icon-strong: var(--ib-text-bright) !important;
+  --icon-subtle: #bcb3bd !important;
+  --icon-muted: #94899a !important;
+  --icon-link: var(--ib-cyan) !important;
+  --icon-brand: var(--ib-cyan) !important;
+  --icon-voice-speaking: var(--ib-cyan) !important;
+  --icon-voice-connected: var(--ib-cyan) !important;
+
+  /* interaction */
+  --interactive-text-default: #bcb3bd !important;
+  --interactive-text-hover: var(--ib-text-bright) !important;
+  --interactive-text-active: var(--ib-text-bright) !important;
+  --interactive-icon-default: #bcb3bd !important;
+  --interactive-icon-hover: var(--ib-text-bright) !important;
+  --interactive-icon-active: var(--ib-cyan) !important;
+  --interactive-muted: #5c505e !important;
+  --interactive-background-hover: color-mix(in srgb, var(--ib-red) 12%, transparent) !important;
+  --interactive-background-active: color-mix(in srgb, var(--ib-cyan) 18%, transparent) !important;
+  --interactive-background-selected: color-mix(in srgb, var(--ib-cyan) 13%, transparent) !important;
+
+  /* messages */
+  --message-background-hover: color-mix(in srgb, var(--ib-red) 5%, transparent) !important;
+  --message-mentioned-background-default: color-mix(in srgb, var(--ib-yellow) 8%, transparent) !important;
+  --message-mentioned-background-hover: color-mix(in srgb, var(--ib-yellow) 12%, transparent) !important;
+  --message-highlight-background-default: color-mix(in srgb, var(--ib-cyan) 9%, transparent) !important;
+  --message-highlight-background-hover: color-mix(in srgb, var(--ib-cyan) 13%, transparent) !important;
+  --mention-background: color-mix(in srgb, var(--ib-yellow) 16%, transparent) !important;
+  --mention-foreground: var(--ib-yellow) !important;
+
+  /* primary buttons: dark text on yellow */
+  --control-primary-background-default: var(--ib-yellow) !important;
+  --control-primary-background-hover: #fff27a !important;
+  --control-primary-background-active: #d9c81f !important;
+  --control-primary-border-default: transparent !important;
+  --control-primary-border-hover: transparent !important;
+  --control-primary-border-active: transparent !important;
+  --control-primary-text-default: #120d05 !important;
+  --control-primary-text-hover: #120d05 !important;
+  --control-primary-text-active: #120d05 !important;
+  --control-primary-icon-default: #120d05 !important;
+  --control-primary-icon-hover: #120d05 !important;
+  --control-primary-icon-active: #120d05 !important;
+
+  /* secondary buttons */
+  --control-secondary-background-default: var(--ib-plate-up) !important;
+  --control-secondary-background-hover: #34202c !important;
+  --control-secondary-background-active: #3f2735 !important;
+  --control-secondary-border-default: var(--ib-line) !important;
+  --control-secondary-border-hover: var(--ib-line-strong) !important;
+  --control-secondary-border-active: var(--ib-line-strong) !important;
+  --control-secondary-text-default: var(--ib-text) !important;
+  --control-secondary-text-hover: var(--ib-text-bright) !important;
+  --control-secondary-text-active: var(--ib-text-bright) !important;
+  --control-brand-foreground: var(--ib-cyan) !important;
+  --control-brand-foreground-new: var(--ib-cyan) !important;
+
+  /* form controls */
+  --input-background-default: #0a070b !important;
+  --input-border-default: var(--ib-line) !important;
+  --input-border-hover: var(--ib-line-strong) !important;
+  --input-border-active: var(--ib-cyan) !important;
+  --input-text-default: var(--ib-text) !important;
+  --input-placeholder-text-default: var(--ib-text-dim) !important;
+  --checkbox-background-selected-default: #0f7f88 !important;
+  --checkbox-background-selected-hover: #12939d !important;
+  --checkbox-border-selected-default: var(--ib-cyan) !important;
+  --checkbox-border-selected-hover: var(--ib-cyan) !important;
+  --radio-background-selected-default: #0f7f88 !important;
+  --radio-background-selected-hover: #12939d !important;
+  --radio-border-selected-default: var(--ib-cyan) !important;
+  --radio-border-selected-hover: var(--ib-cyan) !important;
+  --switch-background-default: var(--ib-plate-up) !important;
+  --switch-background-hover: #34202c !important;
+  --switch-background-selected-default: #0f7f88 !important;
+  --switch-background-selected-hover: #12939d !important;
+  --switch-border-default: var(--ib-line-strong) !important;
+  --switch-border-selected-default: var(--ib-cyan) !important;
+  --slider-indicator-background: var(--ib-cyan) !important;
+  --progressbar-indicator-background: var(--ib-cyan) !important;
+
+  /* reactions */
+  --reaction-background-default: var(--ib-plate) !important;
+  --reaction-background-hover: var(--ib-plate-up) !important;
+  --reaction-background-reacted-default: color-mix(in srgb, var(--ib-cyan) 16%, transparent) !important;
+  --reaction-background-reacted-hover: color-mix(in srgb, var(--ib-cyan) 24%, transparent) !important;
+  --reaction-border-default: var(--ib-line) !important;
+  --reaction-border-reacted-default: var(--ib-cyan) !important;
+  --reaction-text-default: var(--ib-text) !important;
+  --reaction-text-reacted-default: var(--ib-cyan) !important;
+
+  /* badges */
+  --badge-notification-background: var(--ib-yellow) !important;
+  --badge-notification-text: #120d05 !important;
+
+  /* status */
+  --status-positive: #39d98a !important;
+  --status-online: #39d98a !important;
+  --status-speaking: var(--ib-cyan) !important;
+  --icon-status-online: #39d98a !important;
+  --icon-status-idle: #ffb02e !important;
+  --icon-status-dnd: var(--ib-red) !important;
+  --icon-status-offline: #857a88 !important;
+
+  /* code highlighting */
+  --text-code-default: var(--ib-text) !important;
+  --text-code-comment: #8f8391 !important;
+  --text-code-keyword: #ff6672 !important;
+  --text-code-string: var(--ib-yellow) !important;
+  --text-code-title: var(--ib-cyan) !important;
+  --text-code-builtin: var(--ib-cyan) !important;
+  --text-code-variable: #ffb38a !important;
+  --text-code-tag: #ff6672 !important;
+
+  /* Discord's old brand purple. Red, because white text sits on it. */
+  --brand-360: #ff6672 !important;
+  --brand-500: #cc2438 !important;
+  --brand-500-hsl: 353 70% 47% !important;
+  --brand-560: #b31f31 !important;
+  --brand-600: #951a29 !important;
+  --blurple-50: #cc2438 !important;
+  --blurple-60: #b31f31 !important;
+  --blurple-65: #951a29 !important;
+  --blue-345: var(--ib-cyan) !important;
+
+  /* corners and depth */
+  --radius-xs: 3px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-lg: 12px !important;
+  --shadow-high: 0 10px 30px rgb(0 0 0 / 0.65) !important;
+
+  --scrollbar-thin-thumb: var(--ib-line-strong) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--ib-line-strong) !important;
+  --scrollbar-auto-track: transparent !important;
+}
+
+::selection {
+  background: var(--ib-cyan);
+  color: #04181a;
+}
+
+body,
+#app-mount,
+[class*="appMount_"],
+[class*="bg_"] {
+  background-color: var(--ib-void) !important;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: var(--font-primary);
+}
+
+
+/* ==========================================================================
+   THE CUT: top-right and bottom-left corners are chamfered.
+   Borders follow the cut. Clients without corner-shape get small round corners.
+   ========================================================================== */
+
+[class*="sidebarList_"],
+[class*="panels_"],
+[class*="channelTextArea_"],
+[class*="embedFull_"],
+[class*="menu_"][role="menu"],
+[class*="autocomplete_"],
+[class*="tooltip_"],
+[class*="rolePopout_"],
+[class*="focusLock_"] > [class*="root_"],
+[class*="user-profile-popout"],
+[class*="drawerSizingWrapper_"] > [class*="contentWrapper_"],
+[class*="lookFilled_"],
+[class*="reactions_"] [class*="reaction_"],
+[class*="markup_"] pre {
+  border-radius: 0 var(--ib-cut) 0 var(--ib-cut) !important;
+  corner-shape: bevel;
+}
+
+@supports not (corner-shape: bevel) {
+  [class*="sidebarList_"],
+  [class*="panels_"],
+  [class*="channelTextArea_"],
+  [class*="embedFull_"],
+  [class*="menu_"][role="menu"],
+  [class*="lookFilled_"] {
+    border-radius: 3px !important;
+  }
+}
+
+
+/* ==========================================================================
+   TOP RAIL
+   ========================================================================== */
+
+[class*="base_"] > [class*="bar_"] {
+  background:
+    linear-gradient(var(--ib-line), var(--ib-line)) bottom / 100% 1px no-repeat,
+    var(--ib-void);
+}
+
+/* Deck label, sits just left of the window buttons on the right */
+[class*="base_"] > [class*="bar_"] > [class*="trailing_"]::before {
+  content: var(--ib-name);
+  color: var(--ib-red);
+  font: 700 12px/1 var(--font-primary);
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   SERVER RAIL: keycaps
+   ========================================================================== */
+
+[class*="sidebar_"] > [class*="guilds_"],
+[class*="sidebar_"] > [class*="guilds_"] [class*="scroller_"] {
+  background: var(--ib-void) !important;
+}
+
+/* Drop Discord's rounded mask, cut the icon itself instead */
+[class*="blobContainer_"] foreignObject,
+[data-list-item-id^="guildsnav___"] foreignObject,
+foreignObject:has(> [data-list-item-id^="guildsnav___"]) {
+  mask: none !important;
+}
+
+[data-list-item-id^="guildsnav___"] [class*="childWrapper_"],
+[data-list-item-id^="guildsnav___"][class*="wrapper_"] > img,
+[data-list-item-id^="guildsnav___"] [class*="icon_"],
+[class*="circleIconButton_"] {
+  border-radius: 0 var(--ib-cut) 0 var(--ib-cut) !important;
+  corner-shape: bevel;
+  scale: 1 !important;
+}
+
+[data-list-item-id^="guildsnav___"] [class*="childWrapper_"],
+[class*="circleIconButton_"] {
+  background-color: var(--ib-plate-up) !important;
+  color: var(--ib-text) !important;
+}
+
+[data-list-item-id^="guildsnav___"]:hover [class*="childWrapper_"],
+[class*="circleIconButton_"]:hover {
+  background-color: #34202c !important;
+  color: var(--ib-text-bright) !important;
+}
+
+[data-list-item-id^="guildsnav___"][class*="selected_"] [class*="childWrapper_"] {
+  background-color: var(--ib-cyan) !important;
+  color: #04181a !important;
+}
+
+/* The pill beside the icon: cyan strip */
+[class*="listItem_"] > [class*="pill_"] > span,
+[class*="listItem_"] [class*="pill_"] [class*="item_"] {
+  background-color: var(--ib-cyan) !important;
+  border-radius: 0 !important;
+  width: 4px !important;
+  margin-inline-start: 0 !important;
+}
+
+
+/* ==========================================================================
+   CHANNEL LIST
+   ========================================================================== */
+
+[class*="sidebarList_"] {
+  background: var(--ib-hull) !important;
+  border: 1px solid var(--ib-line) !important;
+}
+
+/* Inner panes paint their own background, let the hull show instead */
+[class*="sidebarList_"] > [class*="container_"],
+[class*="sidebarList_"] > [class*="privateChannels_"],
+[class*="sidebarList_"] [class*="privateChannels_"] > [class*="scroller_"] {
+  background: transparent !important;
+}
+
+/* Server name */
+[class*="sidebarList_"] [class*="headerContent_"] {
+  font-weight: 700;
+}
+
+/* Row */
+[class*="sidebarList_"] [class*="link_"],
+[class*="sidebarList_"] [class*="interactive_"] {
+  border-radius: 0 8px 0 0 !important;
+  corner-shape: bevel;
+}
+
+/* Selected row: a lit strip with a hard cyan edge */
+[class*="modeSelected_"] [class*="link_"],
+[class*="modeSelected_"]:hover [class*="link_"],
+[class*="channel_"] > [class*="interactiveSelected_"] {
+  background:
+    linear-gradient(var(--ib-cyan), var(--ib-cyan)) left / 3px 100% no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--ib-cyan) 24%, transparent), color-mix(in srgb, var(--ib-cyan) 7%, transparent)) !important;
+}
+
+[class*="modeSelected_"] [class*="name_"],
+[class*="modeSelected_"] [class*="icon_"],
+[class*="interactiveSelected_"] [class*="name_"] {
+  color: var(--ib-cyan) !important;
+}
+
+/* Unread marker */
+[class*="unread_"][class*="unreadImportant_"],
+[class*="unreadPill_"] {
+  background-color: var(--ib-text-bright) !important;
+  border-radius: 0 !important;
+}
+
+
+/* ==========================================================================
+   ACCOUNT PANEL
+   ========================================================================== */
+
+[class*="panels_"] {
+  background: var(--ib-plate) !important;
+  border: 1px solid var(--ib-line-strong) !important;
+}
+
+
+/* ==========================================================================
+   THE SCREEN: main page area. This is the one loud element.
+   ========================================================================== */
+
+[class*="base_"] > [class*="content_"] > [class*="page_"] {
+  padding: 0 var(--ib-gap) var(--ib-gap) var(--ib-gap);
+  background: var(--ib-void);
+}
+
+[class*="base_"] > [class*="content_"] > [class*="page_"] > div {
+  border: 1px solid var(--ib-line-strong);
+  border-radius: 0 calc(var(--ib-cut) * 1.6) 0 var(--ib-cut);
+  corner-shape: bevel;
+  overflow: hidden;
+  box-shadow: 0 0 calc(22px * var(--ib-glow)) color-mix(in srgb, var(--ib-red) 16%, transparent);
+}
+
+[class*="page_"] [class*="chat_"] {
+  background: var(--ib-screen) !important;
+  border: 0 !important;
+}
+
+/* Scanlines sit behind the text so it stays sharp */
+[class*="chatContent_"] {
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / var(--ib-scanlines)) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--ib-red) calc(9% * var(--ib-glow)), transparent), transparent 70%),
+    var(--ib-screen) !important;
+}
+
+/* Header bar above the chat */
+[class*="subtitleContainer_"] > [class*="container_"],
+[class*="title_"][class*="container_"] {
+  background: var(--ib-hull) !important;
+  border-bottom: 1px solid var(--ib-line) !important;
+}
+
+[class*="subtitleContainer_"] h1,
+[class*="subtitleContainer_"] h1 * {
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   MESSAGES
+   ========================================================================== */
+
+/* Avatars */
+img[class*="avatar_"][class*="clickable_"],
+[class*="contents_"] > img[class*="avatar_"] {
+  border-radius: 0 10px 0 10px !important;
+  corner-shape: bevel;
+}
+
+[class*="cozy_"] time,
+[class*="compact_"] time {
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+}
+
+/* Mentions: a hazard-tape edge */
+[class*="mentioned_"]::before {
+  width: 5px !important;
+  border-radius: 0 !important;
+  background: repeating-linear-gradient(-45deg, var(--ib-yellow) 0 5px, #1d1903 5px 10px) !important;
+}
+
+[class*="replying_"]::before {
+  width: 3px !important;
+  border-radius: 0 !important;
+  background: var(--ib-cyan) !important;
+}
+
+/* New-message line */
+[class*="divider_"][class*="isUnread_"] {
+  border-color: var(--ib-yellow) !important;
+}
+
+[class*="isUnread_"] [class*="unreadPill_"] {
+  background: var(--ib-yellow) !important;
+  color: #120d05 !important;
+}
+
+[class*="isUnread_"] [class*="unreadPillCap_"] {
+  color: var(--ib-yellow) !important;
+}
+
+/* Quotes, embeds, code */
+[class*="blockquoteDivider_"] {
+  background: var(--ib-red) !important;
+  border-radius: 0 !important;
+}
+
+[class*="markup_"] code {
+  border-color: var(--ib-line) !important;
+}
+
+[class*="markup_"] code.inline {
+  color: var(--ib-cyan);
+}
+
+[class*="markup_"] pre code {
+  border: 1px solid var(--ib-line) !important;
+  border-radius: inherit !important;
+  corner-shape: bevel;
+}
+
+
+/* ==========================================================================
+   COMPOSER: command line
+   ========================================================================== */
+
+[class*="channelTextArea_"] {
+  background: var(--ib-plate) !important;
+  border: 1px solid var(--ib-line-strong) !important;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+[class*="channelTextArea_"]:focus-within {
+  border-color: var(--ib-cyan) !important;
+  box-shadow: 0 0 calc(14px * var(--ib-glow)) color-mix(in srgb, var(--ib-cyan) 28%, transparent) !important;
+}
+
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+[class*="slateTextArea_"] {
+  caret-color: var(--ib-cyan);
+}
+
+/* Soft fade above the composer clashes with the scanlines */
+[class*="formWithLoadedChatInput_"]::before {
+  content: none !important;
+}
+
+
+/* ==========================================================================
+   MEMBERS AND STATUS
+   ========================================================================== */
+
+[class*="membersWrap_"],
+[class*="membersWrap_"] [class*="members_"],
+[class*="membersWrap_"] [class*="member_"] {
+  background: var(--ib-hull) !important;
+}
+
+/* Small avatars: cut the bottom-right corner so the status light sits in it */
+foreignObject[mask*="svg-mask-avatar"] {
+  mask: none !important;
+}
+
+foreignObject[mask*="svg-mask-avatar"] img {
+  border-radius: 8px 0 12px 0 !important;
+  corner-shape: bevel;
+}
+
+
+/* ==========================================================================
+   MENUS, POPOUTS, MODALS
+   ========================================================================== */
+
+[class*="menu_"][role="menu"],
+[class*="autocomplete_"],
+[class*="focusLock_"] > [class*="root_"] {
+  border: 1px solid var(--ib-line-strong) !important;
+}
+
+[class*="menu_"] [class*="colorDefault_"][class*="focused_"] {
+  background: var(--ib-cyan) !important;
+  border-radius: 0 !important;
+}
+
+[class*="menu_"] [class*="colorDefault_"][class*="focused_"],
+[class*="menu_"] [class*="colorDefault_"][class*="focused_"] :not(path, circle, rect) {
+  color: #04181a !important;
+}
+
+[class*="menu_"] [class*="colorDefault_"][class*="focused_"]:not([class*="checkboxContainer_"]) path {
+  fill: #04181a !important;
+}
+
+/* Chakra Petch has deep descenders, stop Discord clipping them */
+[class*="menu_"] [class*="label_"],
+[class*="membersWrap_"] [class*="subText_"],
+[class*="membersWrap_"] [class*="name_"],
+[class*="panels_"] [class*="nameTag_"] > * {
+  line-height: 1.35 !important;
+}
+
+[class*="tooltip_"] {
+  border-color: var(--ib-line-strong) !important;
+}
+
+/* Settings sidebar */
+[class*="side_"] [class*="item_"][class*="selected_"] {
+  background: color-mix(in srgb, var(--ib-cyan) 15%, transparent) !important;
+  box-shadow: inset 3px 0 var(--ib-cyan);
+  border-radius: 0 !important;
+  color: var(--ib-cyan) !important;
+}
+
+
+/* ==========================================================================
+   BUTTONS AND BADGES
+   ========================================================================== */
+
+[class*="lookFilled_"][class*="colorBrand_"],
+[class*="lookFilled_"][class*="colorGreen_"] {
+  background: var(--ib-yellow) !important;
+  color: #120d05 !important;
+  font-weight: 600;
+}
+
+[class*="lookFilled_"][class*="colorBrand_"]:hover,
+[class*="lookFilled_"][class*="colorGreen_"]:hover {
+  background: #fff27a !important;
+}
+
+[class*="numberBadge_"][class*="base_"] {
+  background: var(--ib-yellow) !important;
+  color: #120d05 !important;
+  border-radius: 0 !important;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   FOCUS AND SCROLLBARS
+   ========================================================================== */
+
+.keyboard-mode :focus-visible {
+  outline-color: var(--ib-cyan) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--ib-line-strong) !important;
+  border-radius: 0 !important;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+
+/* ==========================================================================
+   MOTION: the signal path
+   Launch opens the hatch. Picking a server flips its latch, picking a channel
+   powers its row, new messages transmit in. The city never stops.
+   Ambient loops pause when Discord is not the focused window.
+   ========================================================================== */
+
+/* --- Depth 0: the city behind the chat ----------------------------------- */
+
+[class*="chatContent_"] {
+  isolation: isolate;
+  overflow: clip;
+}
+
+[class*="chatContent_"]::before,
+[class*="chatContent_"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  pointer-events: none;
+}
+
+[class*="chatContent_"]::before {
+  bottom: 0;
+  width: calc(100% + 1600px);
+  height: 300px;
+  opacity: var(--ib-city);
+  background: linear-gradient(color-mix(in srgb, var(--ib-red) 45%, var(--ib-cyan)), var(--ib-red) 60%);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' width='1600' height='300'%3E%3Cpath opacity='0.16' d='M0 300V149h74l16 16V300zM90 300V160h54l16 16V300zM160 300V85h54l16 16V300zM230 300V153h34l16 16V300zM280 300V119h104l16 16V300zM400 300V172h54l16 16V300zM470 300V155h34l16 16V300zM520 300V127h34l16 16V300zM570 300V89h54l16 16V300zM640 300V126h54l16 16V300zM710 300V167h104l16 16V300zM830 300V149h74l16 16V300zM920 300V179h34l16 16V300zM970 300V122h74l16 16V300zM1060 300V164h104l16 16V300zM1180 300V166h54l16 16V300zM1250 300V180h34l16 16V300zM1300 300V101h54l16 16V300zM1370 300V114h104l16 16V300zM1490 300V178h34l16 16V300zM1540 300V95h44l16 16V300z'/%3E%3Cpath opacity='0.3' d='M0 300V253l14 -14h86V300zM77 239v-44h2v60h-2zM100 300V201l14 -14h46V300zM160 300V243l14 -14h66V300zM181 229v-45h2v60h-2zM240 300V178l14 -14h66V300zM285 164v-23h2v60h-2zM330 300V178l14 -14h46V300zM414 300V213l14 -14h66V300zM504 300V202l14 -14h126V300zM654 300V222l14 -14h86V300zM754 300V217l14 -14h66V300zM834 300V251l14 -14h86V300zM934 300V210l14 -14h126V300zM1022 196v-22h2v60h-2zM1098 300V185l14 -14h86V300zM1222 300V198l14 -14h126V300zM1372 300V251l14 -14h66V300zM1421 237v-20h2v60h-2zM1452 300V216l14 -14h126V300zM1592 300V181h8V300z'/%3E%3Cpath opacity='1' d='M10 257h6v3h-6zM46 257h6v3h-6zM10 269h6v3h-6zM34 269h6v3h-6zM134 229h6v3h-6zM110 241h6v3h-6zM122 253h6v3h-6zM146 253h6v3h-6zM110 289h6v3h-6zM218 259h6v3h-6zM218 271h6v3h-6zM182 283h6v3h-6zM194 283h6v3h-6zM206 283h6v3h-6zM218 283h6v3h-6zM250 182h6v3h-6zM274 206h6v3h-6zM250 218h6v3h-6zM286 254h6v3h-6zM298 254h6v3h-6zM250 290h6v3h-6zM274 290h6v3h-6zM364 182h6v3h-6zM340 194h6v3h-6zM340 206h6v3h-6zM364 206h6v3h-6zM364 218h6v3h-6zM376 218h6v3h-6zM340 230h6v3h-6zM364 230h6v3h-6zM376 254h6v3h-6zM340 278h6v3h-6zM364 290h6v3h-6zM448 229h6v3h-6zM460 241h6v3h-6zM472 265h6v3h-6zM424 277h6v3h-6zM574 206h6v3h-6zM526 218h6v3h-6zM538 218h6v3h-6zM622 218h6v3h-6zM538 230h6v3h-6zM586 230h6v3h-6zM514 242h6v3h-6zM538 242h6v3h-6zM610 242h6v3h-6zM550 254h6v3h-6zM562 254h6v3h-6zM562 266h6v3h-6zM610 266h6v3h-6zM550 278h6v3h-6zM574 278h6v3h-6zM586 278h6v3h-6zM598 290h6v3h-6zM700 226h6v3h-6zM712 226h6v3h-6zM688 238h6v3h-6zM700 262h6v3h-6zM736 262h6v3h-6zM664 274h6v3h-6zM676 274h6v3h-6zM688 274h6v3h-6zM776 221h6v3h-6zM788 221h6v3h-6zM776 245h6v3h-6zM776 269h6v3h-6zM800 269h6v3h-6zM916 255h6v3h-6zM856 267h6v3h-6zM880 267h6v3h-6zM904 267h6v3h-6zM844 279h6v3h-6zM904 291h6v3h-6zM1028 214h6v3h-6zM968 226h6v3h-6zM1028 226h6v3h-6zM956 238h6v3h-6zM1028 238h6v3h-6zM944 250h6v3h-6zM968 250h6v3h-6zM944 274h6v3h-6zM968 274h6v3h-6zM1028 274h6v3h-6zM1016 286h6v3h-6zM1108 189h6v3h-6zM1180 213h6v3h-6zM1144 225h6v3h-6zM1132 237h6v3h-6zM1120 249h6v3h-6zM1132 249h6v3h-6zM1168 249h6v3h-6zM1108 261h6v3h-6zM1132 273h6v3h-6zM1156 273h6v3h-6zM1168 273h6v3h-6zM1180 273h6v3h-6zM1144 285h6v3h-6zM1156 285h6v3h-6zM1244 202h6v3h-6zM1280 202h6v3h-6zM1292 202h6v3h-6zM1316 202h6v3h-6zM1340 202h6v3h-6zM1244 214h6v3h-6zM1268 214h6v3h-6zM1292 214h6v3h-6zM1304 214h6v3h-6zM1328 214h6v3h-6zM1328 226h6v3h-6zM1340 226h6v3h-6zM1232 238h6v3h-6zM1244 238h6v3h-6zM1268 238h6v3h-6zM1244 250h6v3h-6zM1268 250h6v3h-6zM1328 250h6v3h-6zM1340 250h6v3h-6zM1244 262h6v3h-6zM1316 262h6v3h-6zM1268 274h6v3h-6zM1304 274h6v3h-6zM1328 274h6v3h-6zM1244 286h6v3h-6zM1268 286h6v3h-6zM1280 286h6v3h-6zM1304 286h6v3h-6zM1328 286h6v3h-6zM1418 267h6v3h-6zM1382 279h6v3h-6zM1406 279h6v3h-6zM1394 291h6v3h-6zM1462 232h6v3h-6zM1570 232h6v3h-6zM1474 244h6v3h-6zM1546 256h6v3h-6zM1558 268h6v3h-6zM1546 280h6v3h-6z'/%3E%3C/svg%3E") left bottom / 1600px 300px repeat-x;
+}
+
+/* --- Depth 1: traffic between the towers ---------------------------------- */
+
+[class*="chatContent_"]::after {
+  bottom: 110px;
+  width: calc(100% + 1400px);
+  height: 130px;
+  opacity: calc(var(--ib-city) * 2.4);
+  background:
+    linear-gradient(270deg, transparent, var(--ib-cyan)) 120px 18px / 90px 2px,
+    linear-gradient(270deg, transparent, var(--ib-cyan)) 900px 26px / 46px 2px,
+    linear-gradient(270deg, transparent, var(--ib-yellow)) 520px 74px / 64px 2px,
+    linear-gradient(270deg, transparent, var(--ib-red)) 1180px 108px / 120px 2px;
+  background-repeat: no-repeat;
+  mask: linear-gradient(#000, #000);
+}
+
+/* Discord fades the bottom of the chat to a flat colour, which hides the city */
+[class*="chatGradient_"] {
+  display: none !important;
+}
+
+/* --- The latch: hovering flips which corners are cut ----------------------- */
+
+[data-list-item-id^="guildsnav___"] [class*="childWrapper_"],
+[data-list-item-id^="guildsnav___"][class*="wrapper_"] > img,
+[data-list-item-id^="guildsnav___"] [class*="icon_"],
+[class*="circleIconButton_"],
+[class*="lookFilled_"],
+[class*="reactions_"] [class*="reaction_"],
+img[class*="avatar_"][class*="clickable_"] {
+  transition: border-radius 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.12s, color 0.12s !important;
+}
+
+[data-list-item-id^="guildsnav___"]:hover [class*="childWrapper_"],
+[data-list-item-id^="guildsnav___"][class*="wrapper_"]:hover > img,
+[data-list-item-id^="guildsnav___"]:hover [class*="icon_"],
+[data-list-item-id^="guildsnav___"][class*="selected_"] [class*="childWrapper_"],
+[data-list-item-id^="guildsnav___"][class*="selected_"] [class*="icon_"],
+[class*="circleIconButton_"]:hover,
+[class*="lookFilled_"]:hover,
+[class*="reactions_"] [class*="reaction_"]:hover {
+  border-radius: var(--ib-cut) 0 var(--ib-cut) 0 !important;
+}
+
+img[class*="avatar_"][class*="clickable_"]:hover {
+  border-radius: 10px 0 10px 0 !important;
+}
+
+/* --- Keyframes -------------------------------------------------------------- */
+
+@keyframes ib-drift { to { transform: translateX(-1600px); } }
+
+@keyframes ib-traffic {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-1400px); }
+}
+
+/* A hatch with a stepped seam. The wordmark sits across it and breaks in two. */
+@keyframes ib-hatch-top {
+  0%, 60%   { visibility: visible; transform: none; animation-timing-function: steps(1); }
+  30%       { transform: translateX(-10px); animation-timing-function: steps(1); }
+  32%       { transform: translateX(6px); animation-timing-function: steps(1); }
+  34%       { transform: none; }
+  70%       { transform: translate(-6px, -8px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+  100%      { visibility: visible; transform: translate(-6px, -60%); }
+}
+
+@keyframes ib-hatch-bottom {
+  0%, 60%   { visibility: visible; transform: none; animation-timing-function: steps(1); }
+  30%       { transform: translateX(10px); animation-timing-function: steps(1); }
+  32%       { transform: translateX(-4px); animation-timing-function: steps(1); }
+  34%       { transform: none; }
+  70%       { transform: translate(6px, 8px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+  100%      { visibility: visible; transform: translate(6px, 60%); }
+}
+
+@keyframes ib-boot-log {
+  0%        { visibility: visible; clip-path: inset(0 0 100% 0); }
+  8%        { clip-path: inset(0 0 75% 0); }
+  20%       { clip-path: inset(0 0 50% 0); }
+  30%       { clip-path: inset(0 0 25% 0); }
+  46%       { clip-path: inset(0 0 -10% 0); opacity: 1; }
+  88%       { opacity: 1; transform: none; }
+  91%       { opacity: 0.4; transform: translateX(14px); }
+  94%       { opacity: 1; transform: translateX(-6px); }
+  100%      { visibility: visible; clip-path: inset(0); opacity: 0; transform: none; }
+}
+
+@keyframes ib-power-row {
+  0%   { clip-path: inset(0 100% 0 0); filter: brightness(3); }
+  60%  { clip-path: inset(0); filter: brightness(1.9); }
+  75%  { filter: brightness(0.7); }
+  100% { clip-path: inset(0); filter: none; }
+}
+
+@keyframes ib-tune-in {
+  0%   { clip-path: inset(49.6% 0); filter: brightness(4); }
+  35%  { clip-path: inset(49% 0); filter: brightness(2.4); }
+  100% { clip-path: inset(0); filter: none; }
+}
+
+@keyframes ib-transmit {
+  0%   { clip-path: inset(0 100% 0 0); transform: translateX(-10px); }
+  70%  { clip-path: inset(0); transform: translateX(3px); }
+  100% { clip-path: inset(0); transform: none; }
+}
+
+@keyframes ib-unfold {
+  0%   { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0); }
+}
+
+@keyframes ib-open-modal {
+  0%   { clip-path: inset(49% 0 49% 0); filter: brightness(2.5); }
+  100% { clip-path: inset(0); filter: none; }
+}
+
+@keyframes ib-split {
+  0%, 100% { filter: none; transform: none; }
+  20% { filter: drop-shadow(-3px 0 var(--ib-red)) drop-shadow(3px 0 var(--ib-cyan)); transform: translateX(2px); }
+  45% { filter: drop-shadow(2px 0 var(--ib-red)) drop-shadow(-2px 0 var(--ib-cyan)); transform: translateX(-2px); }
+  70% { filter: drop-shadow(-1px 0 var(--ib-red)) drop-shadow(1px 0 var(--ib-cyan)); transform: none; }
+}
+
+@keyframes ib-label {
+  0%, 95%, 100% { text-shadow: none; transform: none; opacity: 1; }
+  96% { text-shadow: -3px 0 var(--ib-cyan), 3px 0 var(--ib-yellow); transform: translateX(-3px); }
+  97% { text-shadow: 4px 0 var(--ib-cyan); transform: translateX(2px) skewX(-14deg); opacity: 0.6; }
+  98% { text-shadow: -2px 0 var(--ib-yellow); transform: none; opacity: 1; }
+}
+
+@keyframes ib-packet {
+  0%        { transform: translateX(-160px); }
+  55%, 100% { transform: translateX(100vw); }
+}
+
+@keyframes ib-tape { to { background-position: 0 -14.142px; } }
+
+@keyframes ib-decrypt {
+  0%   { content: "#/%&=+<>*"; clip-path: inset(0); }
+  20%  { content: "0x7F:A1$!"; }
+  40%  { content: ">_/#%*=&+"; clip-path: inset(0 0 0 25%); }
+  60%  { content: "A9<:/0x+$"; clip-path: inset(0 0 0 50%); }
+  80%  { content: "=*&#%/>_!"; clip-path: inset(0 0 0 75%); }
+  100% { content: "%/#0xA1<>"; clip-path: inset(0 0 0 100%); }
+}
+
+@property --ib-trace {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes ib-trace {
+  from { --ib-trace: 0deg; opacity: 1; }
+  80%  { opacity: 1; }
+  to   { --ib-trace: 360deg; opacity: 0; }
+}
+
+/* --- Everything that moves -------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Boot: two hatch halves plus a log, once per launch. Hidden at rest. */
+  :root:not(.reduce-motion) #app-mount::before,
+  :root:not(.reduce-motion) #app-mount::after,
+  :root:not(.reduce-motion) body::before {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  :root:not(.reduce-motion) #app-mount::before,
+  :root:not(.reduce-motion) #app-mount::after {
+    content: "";
+    inset: 0 -12px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55.1 10' fill='none' stroke-width='.85' stroke-linejoin='bevel'%3E%3Cpath stroke='%234deaf2' opacity='.55' transform='translate(-.22 .1)' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3Cpath stroke='%23f8e73a' opacity='.4' transform='translate(.22 -.1)' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3Cpath stroke='%23ff4654' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3C/svg%3E") center 49% / 84vw auto no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 54H56L62 44H100' fill='none' stroke='%23ff4654' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+      repeating-linear-gradient(0deg, rgb(255 255 255 / var(--ib-scanlines)) 0 1px, transparent 1px 3px),
+      radial-gradient(90% 80% at 50% 49%, color-mix(in srgb, var(--ib-red) 20%, var(--ib-void)), var(--ib-void));
+  }
+
+  :root:not(.reduce-motion) #app-mount::before {
+    clip-path: polygon(0 0, 100% 0, 100% 44%, 62% 44%, 56% 54%, 0 54%);
+    animation: ib-hatch-top var(--ib-boot) 1;
+  }
+
+  :root:not(.reduce-motion) #app-mount::after {
+    clip-path: polygon(0 54%, 56% 54%, 62% 44%, 100% 44%, 100% 100%, 0 100%);
+    animation: ib-hatch-bottom var(--ib-boot) 1;
+  }
+
+  :root:not(.reduce-motion) body::before {
+    content: var(--ib-boot-log);
+    z-index: 10000;
+    white-space: pre;
+    left: 8vw;
+    bottom: 9vh;
+    font: 500 clamp(12px, 1.1vw, 18px) / 1.7 var(--font-code);
+    color: var(--ib-cyan);
+    text-shadow: 0 0 calc(12px * var(--ib-glow)) color-mix(in srgb, var(--ib-cyan) 60%, transparent);
+    animation: ib-boot-log calc(var(--ib-boot) * 0.64) linear 1;
+  }
+
+  /* 2. Server icon: signal splits as the latch flips */
+  :root:not(.reduce-motion) [data-list-item-id^="guildsnav___"]:hover {
+    animation: ib-split 0.28s steps(1) 1;
+  }
+
+  /* 3. Channel row powers on when it becomes the current one */
+  :root:not(.reduce-motion) [class*="sidebarList_"] [class*="modeSelected_"] [class*="link_"],
+  :root:not(.reduce-motion) [class*="sidebarList_"] [class*="interactiveSelected_"] {
+    animation: ib-power-row 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+  }
+
+  /* 4. The screen tunes in, and the channel name decrypts */
+  :root:not(.reduce-motion) [class*="chatContent_"] {
+    animation: ib-tune-in 0.38s cubic-bezier(0.7, 0, 0.2, 1) 1;
+  }
+
+  :root:not(.reduce-motion) [class*="subtitleContainer_"] h1 {
+    position: relative;
+  }
+
+  :root:not(.reduce-motion) [class*="subtitleContainer_"] h1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--ib-hull);
+    color: var(--ib-cyan);
+    font-family: var(--font-code);
+    clip-path: inset(0 0 0 100%);
+    pointer-events: none;
+    animation: ib-decrypt 0.5s steps(1) 1;
+  }
+
+  /* 5. The newest message transmits in */
+  :root:not(.reduce-motion) li[id^="chat-messages-"]:nth-last-child(1 of li[id^="chat-messages-"]) {
+    animation: ib-transmit 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
+  }
+
+  /* 6. Mentions: the hazard tape rolls for a few seconds, and again on hover */
+  :root:not(.reduce-motion) [class*="mentioned_"]::before {
+    background-size: 100% 14.142px !important;
+    animation: ib-tape 0.7s linear 8;
+  }
+
+  :root:not(.reduce-motion) [class*="mentioned_"]:hover::before {
+    animation-iteration-count: infinite;
+  }
+
+  /* 7. Composer: a current runs round the edge when you start typing */
+  :root:not(.reduce-motion) [class*="channelTextArea_"]:focus-within::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    corner-shape: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: conic-gradient(from var(--ib-trace), transparent 0 70%, var(--ib-cyan) 92%, #fff 99%, transparent);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: ib-trace 0.9s cubic-bezier(0.4, 0, 0.3, 1) 1;
+  }
+
+  /* 8. Menus unfold, windows open like the screen */
+  :root:not(.reduce-motion) [class*="menu_"][role="menu"],
+  :root:not(.reduce-motion) [class*="autocomplete_"] {
+    animation: ib-unfold 0.16s steps(6) 1;
+  }
+
+  :root:not(.reduce-motion) [class*="focusLock_"] > [class*="root_"],
+  :root:not(.reduce-motion) [class*="user-profile-popout"] {
+    animation: ib-open-modal 0.26s cubic-bezier(0.7, 0, 0.2, 1) 1;
+  }
+
+  /* 9. Ambient loops: transform only, so they stay on the GPU */
+  :root:not(.reduce-motion) [class*="chatContent_"]::before {
+    animation: ib-drift 260s linear infinite;
+  }
+
+  :root:not(.reduce-motion) [class*="chatContent_"]::after {
+    animation: ib-traffic 22s linear infinite;
+  }
+
+  :root:not(.reduce-motion) [class*="base_"] > [class*="bar_"] > [class*="trailing_"]::before {
+    animation: ib-label 13s steps(1) infinite;
+  }
+
+  /* A packet crosses the top wire of the deck */
+  :root:not(.reduce-motion) [class*="base_"] > [class*="bar_"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 160px;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--ib-cyan));
+    animation: ib-packet 9s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
+  :root:not(.app-focused) [class*="chatContent_"]::before,
+  :root:not(.app-focused) [class*="chatContent_"]::after,
+  :root:not(.app-focused) [class*="base_"] > [class*="bar_"]::after,
+  :root:not(.app-focused) [class*="base_"] > [class*="bar_"] > [class*="trailing_"]::before {
+    animation-play-state: paused !important;
+  }
+}
