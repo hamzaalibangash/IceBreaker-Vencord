@@ -51,3 +51,7 @@ Nothing loops, so the theme does no animation work while Discord sits idle. All 
 ## If a Discord update breaks something
 
 Discord changes the random ending of its class names (`chat_z_gUBg`), so the theme matches only the readable part (`chat_`). It should survive most updates. If a part loses its styling, that component was probably renamed.
+
+## Licence
+
+[MIT](LICENSE)
