@@ -1,7 +1,7 @@
 /**
  * @name Icebreaker
- * @description A cyberdeck for Discord. Red is the chassis, cyan is live, yellow needs you.
- * @version 2.1.0
+ * @description A cyberdeck cut from black ice. Red is the chassis, cyan is live, amber needs you.
+ * @version 3.0.0
  * @author Hamza Ali
  */
 
@@ -21,21 +21,22 @@
 
 :root {
   /* Signal colours */
-  --ib-red: #ff4654;        /* chassis: frames, wiring, danger */
-  --ib-cyan: #4deaf2;       /* live: selected, links, focus, speaking */
-  --ib-yellow: #f8e73a;     /* needs you: mentions, primary buttons */
+  --ib-red: #ff4057;        /* chassis: main frames, danger */
+  --ib-cyan: #6beaff;       /* live: selected, links, focus, speaking */
+  --ib-yellow: #ffd84d;     /* needs you: mentions, primary buttons */
+  --ib-frost: #8296ff;      /* quiet: thin lines, hovers */
 
   /* Surfaces, back to front */
-  --ib-void: #08060a;       /* behind everything */
-  --ib-hull: #100b10;       /* sidebars, bars */
-  --ib-screen: #0b0a10;     /* the chat screen */
-  --ib-plate: #1a1118;      /* menus, cards, composer */
-  --ib-plate-up: #251720;   /* raised or hovered plates */
+  --ib-void: #05060d;       /* behind everything */
+  --ib-hull: #0a0c18;       /* sidebars, bars */
+  --ib-screen: #070914;     /* the chat screen */
+  --ib-plate: #11142a;      /* menus, cards, composer */
+  --ib-plate-up: #1c2145;   /* raised or hovered plates */
 
   /* Text */
-  --ib-text: #d8e3e6;
-  --ib-text-bright: #f6fbfc;
-  --ib-text-dim: #9c929c;
+  --ib-text: #dae3f4;
+  --ib-text-bright: #f7fbff;
+  --ib-text-dim: #929cbb;
 
   /* Type */
   --ib-font: "Chakra Petch";
@@ -45,12 +46,13 @@
   --ib-name: "ICEBREAKER";  /* label in the top bar. Use "" to hide it */
   --ib-cut: 12px;           /* size of the cut corners. 0px for square */
   --ib-gap: 8px;            /* space around the chat screen */
-  --ib-scanlines: 0.028;    /* 0 turns scanlines off, 0.06 is heavy */
+  --ib-scanlines: 0.016;    /* 0 turns scanlines off, 0.06 is heavy */
   --ib-glow: 1;             /* 0 turns glow off */
+  --ib-facet: 0.05;         /* strength of the cut-glass shine. 0 turns it off */
 
   /* Motion */
-  --ib-boot: 2.6s;          /* length of the startup sequence. 0s skips it */
-  --ib-city: 0.3;           /* strength of the skyline and traffic. 0 hides both */
+  --ib-boot: 2.4s;          /* length of the startup sequence. 0s skips it */
+  --ib-city: 0.6;           /* strength of the skyline and traffic. 0 hides both */
   --ib-boot-log: "deck power ........ ok\A neural link ....... ok\A tracing route ..... 6 hops\A ice broken. you're in.";
 }
 
@@ -65,9 +67,10 @@
 .theme-darker:not(.custom-user-profile-theme),
 .theme-midnight:not(.custom-user-profile-theme),
 .theme-light:not(.custom-user-profile-theme) {
-  --ib-line: color-mix(in srgb, var(--ib-red) 26%, transparent);
-  --ib-line-strong: color-mix(in srgb, var(--ib-red) 58%, transparent);
-  --ib-line-soft: color-mix(in srgb, var(--ib-red) 14%, transparent);
+  --ib-line: color-mix(in srgb, var(--ib-frost) 24%, transparent);
+  --ib-line-soft: color-mix(in srgb, var(--ib-frost) 13%, transparent);
+  --ib-line-strong: color-mix(in srgb, var(--ib-red) 72%, transparent);
+  --ib-shine: linear-gradient(118deg, rgb(200 225 255 / var(--ib-facet)) 0 34%, transparent 34.2%);
 
   --font-primary: var(--ib-font), "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
   --font-display: var(--font-primary) !important;
@@ -81,13 +84,13 @@
   --background-surface-high: var(--ib-plate) !important;
   --background-surface-higher: var(--ib-plate) !important;
   --background-surface-highest: var(--ib-plate-up) !important;
-  --background-code: #06050a !important;
-  --background-brand: #cc2438 !important;
+  --background-code: #05060d !important;
+  --background-brand: #d12743 !important;
   --background-feedback-notification: var(--ib-yellow) !important;
-  --background-mod-muted: color-mix(in srgb, var(--ib-red) 5%, transparent) !important;
-  --background-mod-subtle: color-mix(in srgb, var(--ib-red) 9%, transparent) !important;
-  --background-mod-normal: color-mix(in srgb, var(--ib-red) 14%, transparent) !important;
-  --background-mod-strong: color-mix(in srgb, var(--ib-red) 22%, transparent) !important;
+  --background-mod-muted: color-mix(in srgb, var(--ib-frost) 7%, transparent) !important;
+  --background-mod-subtle: color-mix(in srgb, var(--ib-frost) 10%, transparent) !important;
+  --background-mod-normal: color-mix(in srgb, var(--ib-frost) 15%, transparent) !important;
+  --background-mod-strong: color-mix(in srgb, var(--ib-frost) 24%, transparent) !important;
   --chat-background: var(--ib-screen) !important;
   --chat-background-default: var(--ib-plate) !important;
   --channeltextarea-background: var(--ib-plate) !important;
@@ -122,42 +125,42 @@
   /* text */
   --text-default: var(--ib-text) !important;
   --text-strong: var(--ib-text-bright) !important;
-  --text-subtle: #bcb8c0 !important;
+  --text-subtle: #b4bfdb !important;
   --text-muted: var(--ib-text-dim) !important;
   --chat-text-muted: var(--ib-text-dim) !important;
   --text-link: var(--ib-cyan) !important;
   --text-brand: var(--ib-cyan) !important;
-  --text-feedback-critical: #ff6672 !important;
-  --text-feedback-positive: #5ff0a8 !important;
+  --text-feedback-critical: #ff7083 !important;
+  --text-feedback-positive: #6cf0b8 !important;
   --text-feedback-warning: var(--ib-yellow) !important;
   --text-feedback-info: var(--ib-cyan) !important;
-  --channels-default: #a9a0aa !important;
-  --channel-icon: color-mix(in srgb, var(--ib-red) 75%, #9c929c) !important;
+  --channels-default: #98a3c4 !important;
+  --channel-icon: #7f8bb8 !important;
 
   /* icons */
-  --icon-default: #c3bcc4 !important;
+  --icon-default: #bcc7e2 !important;
   --icon-strong: var(--ib-text-bright) !important;
-  --icon-subtle: #bcb3bd !important;
-  --icon-muted: #94899a !important;
+  --icon-subtle: #b0bbd8 !important;
+  --icon-muted: #8792b3 !important;
   --icon-link: var(--ib-cyan) !important;
   --icon-brand: var(--ib-cyan) !important;
   --icon-voice-speaking: var(--ib-cyan) !important;
   --icon-voice-connected: var(--ib-cyan) !important;
 
   /* interaction */
-  --interactive-text-default: #bcb3bd !important;
+  --interactive-text-default: #b0bbd8 !important;
   --interactive-text-hover: var(--ib-text-bright) !important;
   --interactive-text-active: var(--ib-text-bright) !important;
-  --interactive-icon-default: #bcb3bd !important;
+  --interactive-icon-default: #b0bbd8 !important;
   --interactive-icon-hover: var(--ib-text-bright) !important;
   --interactive-icon-active: var(--ib-cyan) !important;
-  --interactive-muted: #5c505e !important;
-  --interactive-background-hover: color-mix(in srgb, var(--ib-red) 12%, transparent) !important;
+  --interactive-muted: #4a5278 !important;
+  --interactive-background-hover: color-mix(in srgb, var(--ib-frost) 12%, transparent) !important;
   --interactive-background-active: color-mix(in srgb, var(--ib-cyan) 18%, transparent) !important;
   --interactive-background-selected: color-mix(in srgb, var(--ib-cyan) 13%, transparent) !important;
 
   /* messages */
-  --message-background-hover: color-mix(in srgb, var(--ib-red) 5%, transparent) !important;
+  --message-background-hover: color-mix(in srgb, var(--ib-frost) 5%, transparent) !important;
   --message-mentioned-background-default: color-mix(in srgb, var(--ib-yellow) 8%, transparent) !important;
   --message-mentioned-background-hover: color-mix(in srgb, var(--ib-yellow) 12%, transparent) !important;
   --message-highlight-background-default: color-mix(in srgb, var(--ib-cyan) 9%, transparent) !important;
@@ -167,8 +170,8 @@
 
   /* primary buttons: dark text on yellow */
   --control-primary-background-default: var(--ib-yellow) !important;
-  --control-primary-background-hover: #fff27a !important;
-  --control-primary-background-active: #d9c81f !important;
+  --control-primary-background-hover: #ffe588 !important;
+  --control-primary-background-active: #e0b92f !important;
   --control-primary-border-default: transparent !important;
   --control-primary-border-hover: transparent !important;
   --control-primary-border-active: transparent !important;
@@ -181,8 +184,8 @@
 
   /* secondary buttons */
   --control-secondary-background-default: var(--ib-plate-up) !important;
-  --control-secondary-background-hover: #34202c !important;
-  --control-secondary-background-active: #3f2735 !important;
+  --control-secondary-background-hover: #272e5c !important;
+  --control-secondary-background-active: #323a70 !important;
   --control-secondary-border-default: var(--ib-line) !important;
   --control-secondary-border-hover: var(--ib-line-strong) !important;
   --control-secondary-border-active: var(--ib-line-strong) !important;
@@ -193,7 +196,7 @@
   --control-brand-foreground-new: var(--ib-cyan) !important;
 
   /* form controls */
-  --input-background-default: #0a070b !important;
+  --input-background-default: #070914 !important;
   --input-border-default: var(--ib-line) !important;
   --input-border-hover: var(--ib-line-strong) !important;
   --input-border-active: var(--ib-cyan) !important;
@@ -208,7 +211,7 @@
   --radio-border-selected-default: var(--ib-cyan) !important;
   --radio-border-selected-hover: var(--ib-cyan) !important;
   --switch-background-default: var(--ib-plate-up) !important;
-  --switch-background-hover: #34202c !important;
+  --switch-background-hover: #272e5c !important;
   --switch-background-selected-default: #0f7f88 !important;
   --switch-background-selected-hover: #12939d !important;
   --switch-border-default: var(--ib-line-strong) !important;
@@ -237,27 +240,27 @@
   --icon-status-online: #39d98a !important;
   --icon-status-idle: #ffb02e !important;
   --icon-status-dnd: var(--ib-red) !important;
-  --icon-status-offline: #857a88 !important;
+  --icon-status-offline: #7f89a8 !important;
 
   /* code highlighting */
   --text-code-default: var(--ib-text) !important;
-  --text-code-comment: #8f8391 !important;
-  --text-code-keyword: #ff6672 !important;
+  --text-code-comment: #8490b4 !important;
+  --text-code-keyword: #ff7083 !important;
   --text-code-string: var(--ib-yellow) !important;
   --text-code-title: var(--ib-cyan) !important;
   --text-code-builtin: var(--ib-cyan) !important;
-  --text-code-variable: #ffb38a !important;
-  --text-code-tag: #ff6672 !important;
+  --text-code-variable: #ffb48f !important;
+  --text-code-tag: #ff7083 !important;
 
   /* Discord's old brand purple. Red, because white text sits on it. */
-  --brand-360: #ff6672 !important;
-  --brand-500: #cc2438 !important;
-  --brand-500-hsl: 353 70% 47% !important;
-  --brand-560: #b31f31 !important;
-  --brand-600: #951a29 !important;
-  --blurple-50: #cc2438 !important;
-  --blurple-60: #b31f31 !important;
-  --blurple-65: #951a29 !important;
+  --brand-360: #ff7083 !important;
+  --brand-500: #d12743 !important;
+  --brand-500-hsl: 350 69% 49% !important;
+  --brand-560: #b51f39 !important;
+  --brand-600: #961a30 !important;
+  --blurple-50: #d12743 !important;
+  --blurple-60: #b51f39 !important;
+  --blurple-65: #961a30 !important;
   --blue-345: var(--ib-cyan) !important;
 
   /* corners and depth */
@@ -373,18 +376,18 @@ textarea {
 
 [data-list-item-id^="guildsnav___"] [class*="childWrapper_"],
 [class*="circleIconButton_"] {
-  background-color: var(--ib-plate-up) !important;
+  background: linear-gradient(118deg, rgb(200 225 255 / calc(var(--ib-facet) * 2.2)) 0 46%, transparent 46.5%), var(--ib-plate-up) !important;
   color: var(--ib-text) !important;
 }
 
 [data-list-item-id^="guildsnav___"]:hover [class*="childWrapper_"],
 [class*="circleIconButton_"]:hover {
-  background-color: #34202c !important;
+  background-color: #272e5c !important;
   color: var(--ib-text-bright) !important;
 }
 
 [data-list-item-id^="guildsnav___"][class*="selected_"] [class*="childWrapper_"] {
-  background-color: var(--ib-cyan) !important;
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.45) 0 46%, transparent 46.5%), var(--ib-cyan) !important;
   color: #04181a !important;
 }
 
@@ -468,7 +471,7 @@ textarea {
    ========================================================================== */
 
 [class*="panels_"] {
-  background: var(--ib-plate) !important;
+  background: var(--ib-shine), var(--ib-plate) !important;
   border: 1px solid var(--ib-line-strong) !important;
 }
 
@@ -527,15 +530,18 @@ textarea {
 /* Scanlines sit behind the text so it stays sharp */
 [class*="chatContent_"] {
   background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / var(--ib-scanlines)) 0 1px, transparent 1px 3px),
-    radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--ib-red) calc(9% * var(--ib-glow)), transparent), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(190 215 255 / var(--ib-scanlines)) 0 1px, transparent 1px 3px),
+    radial-gradient(90% 46% at 50% 100%, color-mix(in srgb, var(--ib-red) calc(17% * var(--ib-glow)), transparent), transparent 100%),
+    radial-gradient(130% 80% at 50% 100%, color-mix(in srgb, var(--ib-frost) calc(13% * var(--ib-glow)), transparent), transparent 100%),
     var(--ib-screen) !important;
 }
 
 /* Header bar above the chat */
 [class*="subtitleContainer_"] > [class*="container_"],
 [class*="title_"][class*="container_"] {
-  background: var(--ib-hull) !important;
+  background:
+    repeating-linear-gradient(90deg, var(--ib-line) 0 1px, transparent 1px 9px) bottom / 100% 4px no-repeat,
+    var(--ib-hull) !important;
   border-bottom: 1px solid var(--ib-line) !important;
 }
 
@@ -566,7 +572,7 @@ img[class*="avatar_"][class*="clickable_"],
 [class*="mentioned_"]::before {
   width: 5px !important;
   border-radius: 0 !important;
-  background: repeating-linear-gradient(-45deg, var(--ib-yellow) 0 5px, #1d1903 5px 10px) !important;
+  background: repeating-linear-gradient(-45deg, var(--ib-yellow) 0 5px, #241c04 5px 10px) !important;
 }
 
 [class*="replying_"]::before {
@@ -670,6 +676,12 @@ foreignObject[mask*="svg-mask-avatar"] img {
   border: 1px solid var(--ib-line-strong) !important;
 }
 
+[class*="menu_"][role="menu"],
+[class*="autocomplete_"],
+[class*="embedFull_"] {
+  background-image: var(--ib-shine) !important;
+}
+
 [class*="menu_"] [class*="colorDefault_"][class*="focused_"] {
   background: var(--ib-cyan) !important;
   border-radius: 0 !important;
@@ -714,14 +726,14 @@ foreignObject[mask*="svg-mask-avatar"] img {
 
 [class*="lookFilled_"][class*="colorBrand_"],
 [class*="lookFilled_"][class*="colorGreen_"] {
-  background: var(--ib-yellow) !important;
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.38) 0 30%, transparent 30.5%), var(--ib-yellow) !important;
   color: #120d05 !important;
   font-weight: 600;
 }
 
 [class*="lookFilled_"][class*="colorBrand_"]:hover,
 [class*="lookFilled_"][class*="colorGreen_"]:hover {
-  background: #fff27a !important;
+  background: #ffe588 !important;
 }
 
 [class*="numberBadge_"][class*="base_"] {
@@ -750,15 +762,21 @@ foreignObject[mask*="svg-mask-avatar"] img {
    (clip-path, filter, shadows, gradients) repaints on every frame.
    ========================================================================== */
 
-/* --- Depth 0: the city behind the chat ----------------------------------- */
+/* --- The city: far towers, traffic, then near towers standing on the composer -- */
 
 [class*="chatContent_"] {
   isolation: isolate;
   overflow: clip;
+  timeline-scope: --ib-chat;
+}
+
+[class*="messagesWrapper_"] > [class*="scroller_"] {
+  scroll-timeline: --ib-chat block;
 }
 
 [class*="chatContent_"]::before,
-[class*="chatContent_"]::after {
+[class*="chatContent_"]::after,
+[class*="messagesWrapper_"]::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -767,18 +785,24 @@ foreignObject[mask*="svg-mask-avatar"] img {
 }
 
 [class*="chatContent_"]::before {
-  bottom: 0;
-  width: 100%;
+  bottom: 40px;
+  width: calc(100% + 40px);
   height: 300px;
   opacity: var(--ib-city);
-  background: linear-gradient(color-mix(in srgb, var(--ib-red) 45%, var(--ib-cyan)), var(--ib-red) 60%);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' width='1600' height='300'%3E%3Cpath opacity='0.16' d='M0 300V149h74l16 16V300zM90 300V160h54l16 16V300zM160 300V85h54l16 16V300zM230 300V153h34l16 16V300zM280 300V119h104l16 16V300zM400 300V172h54l16 16V300zM470 300V155h34l16 16V300zM520 300V127h34l16 16V300zM570 300V89h54l16 16V300zM640 300V126h54l16 16V300zM710 300V167h104l16 16V300zM830 300V149h74l16 16V300zM920 300V179h34l16 16V300zM970 300V122h74l16 16V300zM1060 300V164h104l16 16V300zM1180 300V166h54l16 16V300zM1250 300V180h34l16 16V300zM1300 300V101h54l16 16V300zM1370 300V114h104l16 16V300zM1490 300V178h34l16 16V300zM1540 300V95h44l16 16V300z'/%3E%3Cpath opacity='0.3' d='M0 300V253l14 -14h86V300zM77 239v-44h2v60h-2zM100 300V201l14 -14h46V300zM160 300V243l14 -14h66V300zM181 229v-45h2v60h-2zM240 300V178l14 -14h66V300zM285 164v-23h2v60h-2zM330 300V178l14 -14h46V300zM414 300V213l14 -14h66V300zM504 300V202l14 -14h126V300zM654 300V222l14 -14h86V300zM754 300V217l14 -14h66V300zM834 300V251l14 -14h86V300zM934 300V210l14 -14h126V300zM1022 196v-22h2v60h-2zM1098 300V185l14 -14h86V300zM1222 300V198l14 -14h126V300zM1372 300V251l14 -14h66V300zM1421 237v-20h2v60h-2zM1452 300V216l14 -14h126V300zM1592 300V181h8V300z'/%3E%3Cpath opacity='1' d='M10 257h6v3h-6zM46 257h6v3h-6zM10 269h6v3h-6zM34 269h6v3h-6zM134 229h6v3h-6zM110 241h6v3h-6zM122 253h6v3h-6zM146 253h6v3h-6zM110 289h6v3h-6zM218 259h6v3h-6zM218 271h6v3h-6zM182 283h6v3h-6zM194 283h6v3h-6zM206 283h6v3h-6zM218 283h6v3h-6zM250 182h6v3h-6zM274 206h6v3h-6zM250 218h6v3h-6zM286 254h6v3h-6zM298 254h6v3h-6zM250 290h6v3h-6zM274 290h6v3h-6zM364 182h6v3h-6zM340 194h6v3h-6zM340 206h6v3h-6zM364 206h6v3h-6zM364 218h6v3h-6zM376 218h6v3h-6zM340 230h6v3h-6zM364 230h6v3h-6zM376 254h6v3h-6zM340 278h6v3h-6zM364 290h6v3h-6zM448 229h6v3h-6zM460 241h6v3h-6zM472 265h6v3h-6zM424 277h6v3h-6zM574 206h6v3h-6zM526 218h6v3h-6zM538 218h6v3h-6zM622 218h6v3h-6zM538 230h6v3h-6zM586 230h6v3h-6zM514 242h6v3h-6zM538 242h6v3h-6zM610 242h6v3h-6zM550 254h6v3h-6zM562 254h6v3h-6zM562 266h6v3h-6zM610 266h6v3h-6zM550 278h6v3h-6zM574 278h6v3h-6zM586 278h6v3h-6zM598 290h6v3h-6zM700 226h6v3h-6zM712 226h6v3h-6zM688 238h6v3h-6zM700 262h6v3h-6zM736 262h6v3h-6zM664 274h6v3h-6zM676 274h6v3h-6zM688 274h6v3h-6zM776 221h6v3h-6zM788 221h6v3h-6zM776 245h6v3h-6zM776 269h6v3h-6zM800 269h6v3h-6zM916 255h6v3h-6zM856 267h6v3h-6zM880 267h6v3h-6zM904 267h6v3h-6zM844 279h6v3h-6zM904 291h6v3h-6zM1028 214h6v3h-6zM968 226h6v3h-6zM1028 226h6v3h-6zM956 238h6v3h-6zM1028 238h6v3h-6zM944 250h6v3h-6zM968 250h6v3h-6zM944 274h6v3h-6zM968 274h6v3h-6zM1028 274h6v3h-6zM1016 286h6v3h-6zM1108 189h6v3h-6zM1180 213h6v3h-6zM1144 225h6v3h-6zM1132 237h6v3h-6zM1120 249h6v3h-6zM1132 249h6v3h-6zM1168 249h6v3h-6zM1108 261h6v3h-6zM1132 273h6v3h-6zM1156 273h6v3h-6zM1168 273h6v3h-6zM1180 273h6v3h-6zM1144 285h6v3h-6zM1156 285h6v3h-6zM1244 202h6v3h-6zM1280 202h6v3h-6zM1292 202h6v3h-6zM1316 202h6v3h-6zM1340 202h6v3h-6zM1244 214h6v3h-6zM1268 214h6v3h-6zM1292 214h6v3h-6zM1304 214h6v3h-6zM1328 214h6v3h-6zM1328 226h6v3h-6zM1340 226h6v3h-6zM1232 238h6v3h-6zM1244 238h6v3h-6zM1268 238h6v3h-6zM1244 250h6v3h-6zM1268 250h6v3h-6zM1328 250h6v3h-6zM1340 250h6v3h-6zM1244 262h6v3h-6zM1316 262h6v3h-6zM1268 274h6v3h-6zM1304 274h6v3h-6zM1328 274h6v3h-6zM1244 286h6v3h-6zM1268 286h6v3h-6zM1280 286h6v3h-6zM1304 286h6v3h-6zM1328 286h6v3h-6zM1418 267h6v3h-6zM1382 279h6v3h-6zM1406 279h6v3h-6zM1394 291h6v3h-6zM1462 232h6v3h-6zM1570 232h6v3h-6zM1474 244h6v3h-6zM1546 256h6v3h-6zM1558 268h6v3h-6zM1546 280h6v3h-6z'/%3E%3C/svg%3E") left bottom / 1600px 300px repeat-x;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='300'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%232b3a86'/%3E%3Cstop offset='1' stop-color='%23a02a5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%231a2258'/%3E%3Cstop offset='1' stop-color='%235c1d49'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' opacity='.34' d='M0 300V107l12 -12H110V300zM110 300V82H162l12 12V300zM198 300V59h20V39h40v20H278V300zM288 300V190l12 -12H398V300zM398 300V68H432l12 12V300zM444 300V119h16V99h32v20H508V300zM508 300V177l12 -12H588V300zM588 300V70H622l12 12V300zM644 300V182h16V162h32v20H708V300zM732 300V71l12 -12H812V300zM812 300V149H846l12 12V300zM858 300V155h16V135h32v20H922V300zM922 300V111l12 -12H1002V300zM1002 300V134H1036l12 12V300zM1058 300V123h11V103h23v20H1104V300zM1114 300V165l12 -12H1178V300zM1202 300V76H1236l12 12V300zM1248 300V99h27V79h55v20H1358V300zM1358 300V171l12 -12H1404V300zM1404 300V63H1438l12 12V300zM1474 300V92h27V72h55v20H1584V300z'/%3E%3Cpath fill='url(%23b)' opacity='.75' d='M0 300V207l12 -12H110V300zM150 300V229H198l12 12V300zM250 300V209h21V189h42v20H334V300zM334 300V234l12 -12H394V300zM434 300V138H482l12 12V300zM534 300V166h15V146h30v20H594V300zM634 300V190l12 -12H694V300zM734 300V135H832l12 12V300zM844 300V183h27V163h55v20H954V300zM968 300V230l12 -12H1078V300zM1078 300V175H1126l12 12V300zM1152 300V192h27V172h55v20H1262V300zM1302 300V190l12 -12H1412V300zM1426 300V145H1474l12 12V300zM1500 300V223h25V203h50v20H1600V300z'/%3E%3C/svg%3E") left bottom / 1600px 300px repeat-x;
 }
 
-/* --- Depth 1: traffic between the towers. Parked off-screen until it runs --- */
+[class*="messagesWrapper_"]::before {
+  bottom: 0;
+  width: calc(100% + 120px);
+  height: 200px;
+  opacity: min(1, var(--ib-city) * 1.7);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='200'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23090c1b'/%3E%3Cstop offset='1' stop-color='%23140e24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' stroke='%233a4690' stroke-opacity='.6' d='M0 200V131l12 -12H96V200zM142 200V51H260l12 12V200zM318 200V78h32V58h65v20H448V200zM494 200V139l12 -12H564V200zM564 200V151H648l12 12V200zM660 200V114h24V94h48v20H756V200zM756 200V136l12 -12H826V200zM826 200V112H974l12 12V200zM986 200V125h24V105h48v20H1082V200zM1082 200V90l12 -12H1242V200zM1242 200V104H1390l12 12V200zM1420 200V69h32V49h65v20H1550V200zM1568 200V142l10 -10H1600V200z'/%3E%3Cpath stroke='%233a4690' d='M207 51v-24M383 58v-24M1162 78v-24M1485 49v-24'/%3E%3Cpath stroke='%23ff4057' stroke-width='3' d='M206 26h3M382 33h3M1161 53h3M1484 24h3'/%3E%3Cpath stroke='%23ffd84d' stroke-width='3' opacity='.3' d='M78 149h5M34 193h5M78 193h5M187 81h5M231 92h5M154 103h5M253 114h5M165 125h5M242 125h5M198 136h5M198 180h5M165 191h5M253 191h5M374 88h5M363 99h5M352 110h5M418 110h5M341 121h5M341 143h5M385 143h5M385 154h5M407 154h5M352 165h5M385 176h5M374 187h5M620 181h5M598 192h5M738 135h5M705 146h5M694 168h5M716 168h5M694 179h5M694 190h5M716 190h5M768 176h5M790 176h5M838 142h5M893 142h5M904 142h5M860 153h5M959 153h5M937 164h5M860 186h5M1053 135h5M1053 157h5M998 179h5M1042 179h5M1149 108h5M1193 108h5M1215 108h5M1094 119h5M1160 119h5M1193 119h5M1226 141h5M1116 152h5M1171 152h5M1226 163h5M1160 174h5M1215 174h5M1116 185h5M1342 145h5M1265 167h5M1276 167h5M1287 178h5M1386 178h5M1287 189h5M1320 189h5M1342 189h5M1375 189h5M1465 79h5M1476 79h5M1498 101h5M1509 101h5M1454 112h5M1465 112h5M1487 112h5M1531 112h5M1476 134h5M1432 145h5M1487 145h5M1520 145h5M1432 156h5M1531 156h5M1454 167h5M1509 167h5M1520 167h5M1443 178h5M1476 178h5M1487 178h5M1509 189h5'/%3E%3Cpath stroke='%236beaff' stroke-width='3' opacity='.3' d='M506 168h5M576 192h5M779 154h5M882 142h5M948 142h5M1064 179h5M1364 145h5M1331 178h5M1386 189h5M1520 79h5M1498 112h5M1465 123h5M1509 123h5M1531 123h5M1531 178h5'/%3E%3Cpath stroke='%23ff4057' stroke-width='3' opacity='.3' d='M396 165h5M1386 156h5'/%3E%3Cg opacity='.6'%3E%3Cpath stroke='%236beaff' stroke-width='3' d='M267 77v26'/%3E%3Cpath stroke='%236beaff' stroke-width='3' d='M751 120v50'/%3E%3Cpath stroke='%23ff4057' stroke-width='3' d='M1237 104v38'/%3E%3Cpath stroke='%236beaff' stroke-width='3' d='M1545 75v50'/%3E%3C/g%3E%3C/svg%3E") left bottom / 1600px 200px repeat-x;
+  transform-origin: bottom;
+}
 
 [class*="chatContent_"]::after {
-  bottom: 110px;
+  bottom: 150px;
   width: 1400px;
   height: 130px;
   opacity: 0;
@@ -801,8 +825,6 @@ foreignObject[mask*="svg-mask-avatar"] img {
 [data-list-item-id^="guildsnav___"][class*="wrapper_"] > img,
 [data-list-item-id^="guildsnav___"] [class*="icon_"],
 [class*="circleIconButton_"],
-[class*="lookFilled_"],
-[class*="reactions_"] [class*="reaction_"],
 img[class*="avatar_"][class*="clickable_"] {
   transition: border-radius 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.12s, color 0.12s !important;
 }
@@ -822,33 +844,52 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   border-radius: 10px 0 10px 0 !important;
 }
 
+/* --- Touch: keys press in, channel names lean toward the pointer ---------------- */
+
+[data-list-item-id^="guildsnav___"],
+[class*="lookFilled_"],
+[class*="reactions_"] [class*="reaction_"] {
+  transition: scale 0.18s cubic-bezier(0.3, 1.8, 0.5, 1), border-radius 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.12s, color 0.12s !important;
+}
+
+[data-list-item-id^="guildsnav___"]:active,
+[class*="lookFilled_"]:active,
+[class*="reactions_"] [class*="reaction_"]:active {
+  scale: 0.9;
+}
+
+[class*="sidebarList_"] [class*="link_"] [class*="name_"] {
+  transition: translate 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[class*="sidebarList_"] [class*="link_"]:hover [class*="name_"] {
+  translate: 4px 0;
+}
+
+/* Voice: whoever is speaking lights up */
+[class*="avatarSpeakingOutline_"] {
+  outline-color: var(--ib-cyan) !important;
+}
+
 /* --- Keyframes -------------------------------------------------------------- */
 
 @keyframes ib-traffic {
-  from { opacity: calc(var(--ib-city) * 2.4); translate: 100vw 0; }
-  to   { opacity: calc(var(--ib-city) * 2.4); translate: -1400px 0; }
+  from { opacity: calc(var(--ib-city) * 1.3); translate: 100vw 0; }
+  to   { opacity: calc(var(--ib-city) * 1.3); translate: -1400px 0; }
 }
 
 /* Kept apart from the movement: visibility would drag it off the GPU */
 @keyframes ib-show { from, to { visibility: visible; } }
 
-/* A hatch with a stepped seam. The wordmark sits across it and breaks in two. */
-@keyframes ib-hatch-top {
-  0%, 60%   { transform: none; animation-timing-function: steps(1); }
-  30%       { transform: translateX(-10px); animation-timing-function: steps(1); }
-  32%       { transform: translateX(6px); animation-timing-function: steps(1); }
-  34%       { transform: none; }
-  70%       { transform: translate(-6px, -8px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
-  100%      { transform: translate(-6px, -60%); }
-}
-
-@keyframes ib-hatch-bottom {
-  0%, 60%   { transform: none; animation-timing-function: steps(1); }
-  30%       { transform: translateX(10px); animation-timing-function: steps(1); }
-  32%       { transform: translateX(-4px); animation-timing-function: steps(1); }
-  34%       { transform: none; }
-  70%       { transform: translate(6px, 8px); animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
-  100%      { transform: translate(6px, 60%); }
+/* Black ice: takes a hit, cracks, then the four shards fly apart.
+   Each shard sets its own direction in --x, --y and --r. */
+@keyframes ib-shatter {
+  0%, 44%  { transform: none; animation-timing-function: steps(1); }
+  46%      { transform: translate(7px, -4px); animation-timing-function: steps(1); }
+  48%      { transform: translate(calc(var(--x) * 0.012), calc(var(--y) * 0.012)) rotate(calc(var(--r) * 0.04)); animation-timing-function: linear; }
+  66%      { transform: translate(calc(var(--x) * 0.03), calc(var(--y) * 0.03)) rotate(calc(var(--r) * 0.1)); opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.75, 0.4); }
+  90%      { opacity: 1; }
+  100%     { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.3); opacity: 0; }
 }
 
 @keyframes ib-boot-log {
@@ -876,6 +917,32 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   0%   { opacity: 0.4; scale: 1 0.004; }
   25%  { opacity: 1; scale: 1 0.01; }
   100% { opacity: 1; scale: 1; }
+}
+
+/* Towers grow out of the horizon when a channel opens */
+@keyframes ib-rise {
+  from { opacity: 0; scale: 1 0.35; }
+  to   { opacity: min(1, var(--ib-city) * 1.7); scale: 1; }
+}
+
+/* Driven by the scroll position, not by time */
+@keyframes ib-pan-far  { from { transform: none; } to { transform: translateX(-40px); } }
+@keyframes ib-pan-near { from { transform: none; } to { transform: translateX(-120px); } }
+
+@keyframes ib-slam {
+  0%   { opacity: 0; scale: 2.4; }
+  60%  { opacity: 1; scale: 0.86; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes ib-ping {
+  0%   { scale: 1.3; }
+  100% { scale: 1; }
+}
+
+@keyframes ib-dock {
+  from { opacity: 0; translate: 48px 0; }
+  to   { opacity: 1; translate: none; }
 }
 
 @keyframes ib-transmit {
@@ -935,9 +1002,11 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 
 @media (prefers-reduced-motion: no-preference) {
 
-  /* 1. Boot: two hatch halves plus a log, once per launch. Hidden at rest. */
+  /* 1. Boot: four shards of ice plus a log, once per launch. Hidden at rest. */
   :root:not(.reduce-motion) #app-mount::before,
   :root:not(.reduce-motion) #app-mount::after,
+  :root:not(.reduce-motion) body::after,
+  :root:not(.reduce-motion)::after,
   :root:not(.reduce-motion) body::before {
     position: fixed;
     z-index: 9999;
@@ -946,24 +1015,38 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   }
 
   :root:not(.reduce-motion) #app-mount::before,
-  :root:not(.reduce-motion) #app-mount::after {
+  :root:not(.reduce-motion) #app-mount::after,
+  :root:not(.reduce-motion) body::after,
+  :root:not(.reduce-motion)::after {
     content: "";
-    inset: 0 -12px;
+    inset: -14px;
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55.1 10' fill='none' stroke-width='.85' stroke-linejoin='bevel'%3E%3Cpath stroke='%234deaf2' opacity='.55' transform='translate(-.22 .1)' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3Cpath stroke='%23f8e73a' opacity='.4' transform='translate(.22 -.1)' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3Cpath stroke='%23ff4654' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3C/svg%3E") center 49% / 84vw auto no-repeat,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 54H56L62 44H100' fill='none' stroke='%23ff4654' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
-      repeating-linear-gradient(0deg, rgb(255 255 255 / var(--ib-scanlines)) 0 1px, transparent 1px 3px),
-      radial-gradient(90% 80% at 50% 49%, color-mix(in srgb, var(--ib-red) 20%, var(--ib-void)), var(--ib-void));
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55.1 10' fill='none' stroke-width='.85' stroke-linejoin='bevel'%3E%3Cpath stroke='%236beaff' opacity='.55' transform='translate(-.22 .1)' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3Cpath stroke='%23ffd84d' opacity='.4' transform='translate(.22 -.1)' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3Cpath stroke='%23ff4057' d='M1 1V9M6.9 1H3.9L2.9 2V8L3.9 9H6.9M12.8 1H9.8L8.8 2V9H12.8M8.8 5H11.8M14.7 1H17.7L18.7 2V4L17.7 5L18.7 6V8L17.7 9H14.7V1M14.7 5H17.7M20.6 9V1H23.6L24.6 2V4L23.6 5H20.6M22.6 5L24.6 9M30.5 1H27.5L26.5 2V9H30.5M26.5 5H29.5M32.4 9V2L33.4 1H36.4V9M32.4 6H36.4M38.3 1V9M42.3 1V2L39.3 5L42.3 8V9M48.2 1H45.2L44.2 2V9H48.2M44.2 5H47.2M50.1 9V1H53.1L54.1 2V4L53.1 5H50.1M52.1 5L54.1 9'/%3E%3C/svg%3E") center 49% / 80vw auto no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23c9f4ff' stroke-opacity='.5' vector-effect='non-scaling-stroke' d='M54 50L59 30 55 16 62 0M54 50L74 54 86 44 100 40M54 50L50 70 55 84 42 100M54 50L36 45 18 61 0 56'/%3E%3Cpath fill='none' stroke='%23c9f4ff' stroke-opacity='.22' vector-effect='non-scaling-stroke' d='M59 30L72 22 76 9M36 45L27 32 30 18M74 54L80 70 92 78M50 70L38 78 30 92M18 61L12 76M86 44L93 28M55 84L66 90'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+      radial-gradient(60% 50% at 50% 49%, color-mix(in srgb, var(--ib-red) 13%, transparent), transparent),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='xMidYMid slice' stroke-width='.2'%3E%3Cpath fill='%230b1a2e' stroke='%230b1a2e' d='M0 0L18 0 0 17z'/%3E%3Cpath fill='%230b1b30' stroke='%230b1b30' d='M18 0L14 22 0 17z'/%3E%3Cpath fill='%23091527' stroke='%23091527' d='M18 0L40 0 35 13z'/%3E%3Cpath fill='%230a182c' stroke='%230a182c' d='M18 0L35 13 14 22z'/%3E%3Cpath fill='%230b1c33' stroke='%230b1c33' d='M40 0L50 0 35 13z'/%3E%3Cpath fill='%230b1a2f' stroke='%230b1a2f' d='M50 0L52 17 35 13z'/%3E%3Cpath fill='%230a172b' stroke='%230a172b' d='M50 0L70 0 76 20z'/%3E%3Cpath fill='%230a192d' stroke='%230a192d' d='M50 0L76 20 52 17z'/%3E%3Cpath fill='%230a172a' stroke='%230a172a' d='M70 0L85 0 76 20z'/%3E%3Cpath fill='%23070f1f' stroke='%23070f1f' d='M85 0L94 12 76 20z'/%3E%3Cpath fill='%230a192e' stroke='%230a192e' d='M85 0L108 0 104 15z'/%3E%3Cpath fill='%23091427' stroke='%23091427' d='M85 0L104 15 94 12z'/%3E%3Cpath fill='%23081122' stroke='%23081122' d='M108 0L124 0 104 15z'/%3E%3Cpath fill='%230b1c33' stroke='%230b1c33' d='M124 0L125 18 104 15z'/%3E%3Cpath fill='%230c1d33' stroke='%230c1d33' d='M124 0L142 0 137 22z'/%3E%3Cpath fill='%230d2038' stroke='%230d2038' d='M124 0L137 22 125 18z'/%3E%3Cpath fill='%230c1d33' stroke='%230c1d33' d='M142 0L160 0 137 22z'/%3E%3Cpath fill='%230c1f36' stroke='%230c1f36' d='M160 0L160 22 137 22z'/%3E%3Cpath fill='%23091528' stroke='%23091528' d='M0 17L14 22 20 31z'/%3E%3Cpath fill='%230a182c' stroke='%230a182c' d='M0 17L20 31 0 35z'/%3E%3Cpath fill='%230b1c32' stroke='%230b1c32' d='M14 22L35 13 20 31z'/%3E%3Cpath fill='%23102a47' stroke='%23102a47' d='M35 13L40 36 20 31z'/%3E%3Cpath fill='%230f2742' stroke='%230f2742' d='M35 13L52 17 59 32z'/%3E%3Cpath fill='%23123150' stroke='%23123150' d='M35 13L59 32 40 36z'/%3E%3Cpath fill='%230e233c' stroke='%230e233c' d='M52 17L76 20 59 32z'/%3E%3Cpath fill='%2315385b' stroke='%2315385b' d='M76 20L70 30 59 32z'/%3E%3Cpath fill='%23102944' stroke='%23102944' d='M76 20L94 12 93 39z'/%3E%3Cpath fill='%23123151' stroke='%23123151' d='M76 20L93 39 70 30z'/%3E%3Cpath fill='%230c1f36' stroke='%230c1f36' d='M94 12L104 15 93 39z'/%3E%3Cpath fill='%230c1e34' stroke='%230c1e34' d='M104 15L109 32 93 39z'/%3E%3Cpath fill='%230f2844' stroke='%230f2844' d='M104 15L125 18 120 30z'/%3E%3Cpath fill='%230f2844' stroke='%230f2844' d='M104 15L120 30 109 32z'/%3E%3Cpath fill='%23102945' stroke='%23102945' d='M125 18L137 22 120 30z'/%3E%3Cpath fill='%230b1c32' stroke='%230b1c32' d='M137 22L146 29 120 30z'/%3E%3Cpath fill='%23050916' stroke='%23050916' d='M137 22L160 22 160 32z'/%3E%3Cpath fill='%23081224' stroke='%23081224' d='M137 22L160 32 146 29z'/%3E%3Cpath fill='%23081324' stroke='%23081324' d='M0 35L20 31 0 45z'/%3E%3Cpath fill='%23091629' stroke='%23091629' d='M20 31L15 49 0 45z'/%3E%3Cpath fill='%230f2844' stroke='%230f2844' d='M20 31L40 36 42 56z'/%3E%3Cpath fill='%230d2038' stroke='%230d2038' d='M20 31L42 56 15 49z'/%3E%3Cpath fill='%230b1c32' stroke='%230b1c32' d='M40 36L59 32 42 56z'/%3E%3Cpath fill='%230f2742' stroke='%230f2742' d='M59 32L55 48 42 56z'/%3E%3Cpath fill='%230d2139' stroke='%230d2139' d='M59 32L70 30 75 52z'/%3E%3Cpath fill='%230e243e' stroke='%230e243e' d='M59 32L75 52 55 48z'/%3E%3Cpath fill='%230d2038' stroke='%230d2038' d='M70 30L93 39 75 52z'/%3E%3Cpath fill='%23153a5f' stroke='%23153a5f' d='M93 39L86 49 75 52z'/%3E%3Cpath fill='%23133252' stroke='%23133252' d='M93 39L109 32 111 47z'/%3E%3Cpath fill='%23143659' stroke='%23143659' d='M93 39L111 47 86 49z'/%3E%3Cpath fill='%230f2844' stroke='%230f2844' d='M109 32L120 30 111 47z'/%3E%3Cpath fill='%230a172a' stroke='%230a172a' d='M120 30L128 45 111 47z'/%3E%3Cpath fill='%23070f1e' stroke='%23070f1e' d='M120 30L146 29 146 45z'/%3E%3Cpath fill='%23081324' stroke='%23081324' d='M120 30L146 45 128 45z'/%3E%3Cpath fill='%23060b19' stroke='%23060b19' d='M146 29L160 32 146 45z'/%3E%3Cpath fill='%230b1b31' stroke='%230b1b31' d='M160 32L160 49 146 45z'/%3E%3Cpath fill='%230d223b' stroke='%230d223b' d='M0 45L15 49 17 70z'/%3E%3Cpath fill='%230d213a' stroke='%230d213a' d='M0 45L17 70 0 62z'/%3E%3Cpath fill='%230d2037' stroke='%230d2037' d='M15 49L42 56 17 70z'/%3E%3Cpath fill='%230b1b30' stroke='%230b1b30' d='M42 56L31 62 17 70z'/%3E%3Cpath fill='%230f2843' stroke='%230f2843' d='M42 56L55 48 54 62z'/%3E%3Cpath fill='%230e2540' stroke='%230e2540' d='M42 56L54 62 31 62z'/%3E%3Cpath fill='%23102a46' stroke='%23102a46' d='M55 48L75 52 54 62z'/%3E%3Cpath fill='%23123150' stroke='%23123150' d='M75 52L69 64 54 62z'/%3E%3Cpath fill='%230f2742' stroke='%230f2742' d='M75 52L86 49 85 63z'/%3E%3Cpath fill='%230e243e' stroke='%230e243e' d='M75 52L85 63 69 64z'/%3E%3Cpath fill='%230d213a' stroke='%230d213a' d='M86 49L111 47 85 63z'/%3E%3Cpath fill='%23102946' stroke='%23102946' d='M111 47L108 70 85 63z'/%3E%3Cpath fill='%23102a46' stroke='%23102a46' d='M111 47L128 45 126 65z'/%3E%3Cpath fill='%23112e4d' stroke='%23112e4d' d='M111 47L126 65 108 70z'/%3E%3Cpath fill='%23091426' stroke='%23091426' d='M128 45L146 45 126 65z'/%3E%3Cpath fill='%23102945' stroke='%23102945' d='M146 45L139 70 126 65z'/%3E%3Cpath fill='%230f2741' stroke='%230f2741' d='M146 45L160 49 160 66z'/%3E%3Cpath fill='%230e253e' stroke='%230e253e' d='M146 45L160 66 139 70z'/%3E%3Cpath fill='%230a182c' stroke='%230a182c' d='M0 62L17 70 0 80z'/%3E%3Cpath fill='%230b1b30' stroke='%230b1b30' d='M17 70L15 83 0 80z'/%3E%3Cpath fill='%23102b48' stroke='%23102b48' d='M17 70L31 62 40 88z'/%3E%3Cpath fill='%230d2139' stroke='%230d2139' d='M17 70L40 88 15 83z'/%3E%3Cpath fill='%230f2641' stroke='%230f2641' d='M31 62L54 62 40 88z'/%3E%3Cpath fill='%230e233c' stroke='%230e233c' d='M54 62L57 82 40 88z'/%3E%3Cpath fill='%230a192e' stroke='%230a192e' d='M54 62L69 64 71 88z'/%3E%3Cpath fill='%230d2038' stroke='%230d2038' d='M54 62L71 88 57 82z'/%3E%3Cpath fill='%230f2843' stroke='%230f2843' d='M69 64L85 63 71 88z'/%3E%3Cpath fill='%23112c4a' stroke='%23112c4a' d='M85 63L86 84 71 88z'/%3E%3Cpath fill='%230f2641' stroke='%230f2641' d='M85 63L108 70 112 88z'/%3E%3Cpath fill='%230e233c' stroke='%230e233c' d='M85 63L112 88 86 84z'/%3E%3Cpath fill='%23070e1d' stroke='%23070e1d' d='M108 70L126 65 112 88z'/%3E%3Cpath fill='%2309162a' stroke='%2309162a' d='M126 65L119 86 112 88z'/%3E%3Cpath fill='%230b1c33' stroke='%230b1c33' d='M126 65L139 70 143 87z'/%3E%3Cpath fill='%230c1f36' stroke='%230c1f36' d='M126 65L143 87 119 86z'/%3E%3Cpath fill='%230f2640' stroke='%230f2640' d='M139 70L160 66 143 87z'/%3E%3Cpath fill='%230b1b30' stroke='%230b1b30' d='M160 66L160 77 143 87z'/%3E%3Cpath fill='%230a182c' stroke='%230a182c' d='M0 80L15 83 23 100z'/%3E%3Cpath fill='%23081122' stroke='%23081122' d='M0 80L23 100 0 100z'/%3E%3Cpath fill='%230d2038' stroke='%230d2038' d='M15 83L40 88 23 100z'/%3E%3Cpath fill='%23070f1e' stroke='%23070f1e' d='M40 88L31 100 23 100z'/%3E%3Cpath fill='%23071021' stroke='%23071021' d='M40 88L57 82 51 100z'/%3E%3Cpath fill='%23050a18' stroke='%23050a18' d='M40 88L51 100 31 100z'/%3E%3Cpath fill='%23070f1f' stroke='%23070f1f' d='M57 82L71 88 51 100z'/%3E%3Cpath fill='%23091629' stroke='%23091629' d='M71 88L71 100 51 100z'/%3E%3Cpath fill='%230c1e35' stroke='%230c1e35' d='M71 88L86 84 83 100z'/%3E%3Cpath fill='%230c1e36' stroke='%230c1e36' d='M71 88L83 100 71 100z'/%3E%3Cpath fill='%230c1e35' stroke='%230c1e35' d='M86 84L112 88 83 100z'/%3E%3Cpath fill='%23102b48' stroke='%23102b48' d='M112 88L105 100 83 100z'/%3E%3Cpath fill='%230d213a' stroke='%230d213a' d='M112 88L119 86 128 100z'/%3E%3Cpath fill='%230e243e' stroke='%230e243e' d='M112 88L128 100 105 100z'/%3E%3Cpath fill='%230a172a' stroke='%230a172a' d='M119 86L143 87 128 100z'/%3E%3Cpath fill='%23071021' stroke='%23071021' d='M143 87L144 100 128 100z'/%3E%3Cpath fill='%23081325' stroke='%23081325' d='M143 87L160 77 160 100z'/%3E%3Cpath fill='%23081223' stroke='%23081223' d='M143 87L160 100 144 100z'/%3E%3C/svg%3E") center / cover no-repeat,
+      var(--ib-void);
+    animation: ib-shatter var(--ib-boot) 1, ib-show var(--ib-boot) 1;
   }
 
   :root:not(.reduce-motion) #app-mount::before {
-    clip-path: polygon(0 0, 100% 0, 100% 44%, 62% 44%, 56% 54%, 0 54%);
-    animation: ib-hatch-top var(--ib-boot) 1, ib-show var(--ib-boot) 1;
+    --x: -62vw; --y: -58vh; --r: -16deg;
+    clip-path: polygon(0 0, 62% 0, 55% 16%, 59% 30%, 54% 50%, 36% 45%, 18% 61%, 0 56%);
   }
 
   :root:not(.reduce-motion) #app-mount::after {
-    clip-path: polygon(0 54%, 56% 54%, 62% 44%, 100% 44%, 100% 100%, 0 100%);
-    animation: ib-hatch-bottom var(--ib-boot) 1, ib-show var(--ib-boot) 1;
+    --x: 64vw; --y: -52vh; --r: 13deg;
+    clip-path: polygon(62% 0, 100% 0, 100% 40%, 86% 44%, 74% 54%, 54% 50%, 59% 30%, 55% 16%);
+  }
+
+  :root:not(.reduce-motion) body::after {
+    --x: 58vw; --y: 66vh; --r: -11deg;
+    clip-path: polygon(100% 40%, 100% 100%, 42% 100%, 55% 84%, 50% 70%, 54% 50%, 74% 54%, 86% 44%);
+  }
+
+  :root:not(.reduce-motion)::after {
+    --x: -60vw; --y: 62vh; --r: 15deg;
+    clip-path: polygon(0 56%, 18% 61%, 36% 45%, 54% 50%, 50% 70%, 55% 84%, 42% 100%, 0 100%);
   }
 
   :root:not(.reduce-motion) body::before {
@@ -975,7 +1058,7 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     font: 500 clamp(12px, 1.1vw, 18px) / 1.7 var(--font-code);
     color: var(--ib-cyan);
     text-shadow: 0 0 calc(12px * var(--ib-glow)) color-mix(in srgb, var(--ib-cyan) 60%, transparent);
-    animation: ib-boot-log calc(var(--ib-boot) * 0.64) steps(1) 1;
+    animation: ib-boot-log calc(var(--ib-boot) * 0.5) steps(1) 1;
   }
 
   /* 2. Server icon: signal stutters as the latch flips */
@@ -1034,7 +1117,8 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 
   /* 7. Menus unfold, windows open like the screen */
   :root:not(.reduce-motion) [class*="menu_"][role="menu"],
-  :root:not(.reduce-motion) [class*="autocomplete_"] {
+  :root:not(.reduce-motion) [class*="autocomplete_"],
+  :root:not(.reduce-motion) [class*="drawerSizingWrapper_"] > [class*="contentWrapper_"] {
     animation: ib-unfold 0.12s ease-out 1;
   }
 
@@ -1068,5 +1152,35 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   /* Also runs when a channel opens */
   :root.app-focused:not(.reduce-motion) [class*="chatContent_"]::after {
     animation: ib-traffic 5s linear 1;
+  }
+
+  /* 9. The city: near towers rise, and both rows slide as you scroll */
+  :root:not(.reduce-motion) [class*="chatContent_"]::before {
+    animation: ib-pan-far linear both;
+    animation-timeline: --ib-chat;
+  }
+
+  :root:not(.reduce-motion) [class*="messagesWrapper_"]::before {
+    animation: ib-rise 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 1, ib-pan-near linear both;
+    animation-timeline: auto, --ib-chat;
+  }
+
+  /* 10. Things that need you: badges land hard, the New line docks */
+  :root:not(.reduce-motion) [class*="numberBadge_"][class*="base_"] {
+    animation: ib-slam 0.26s cubic-bezier(0.3, 0, 0.3, 1) 1;
+  }
+
+  :root:not(.reduce-motion) [class*="divider_"][class*="isUnread_"],
+  :root:not(.reduce-motion) [class*="jumpToPresentBar_"] {
+    animation: ib-dock 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) 1;
+  }
+
+  /* 11. Voice: a ring closes on whoever starts speaking, the status stutters on connect */
+  :root:not(.reduce-motion) [class*="speaking_"] [class*="avatarSpeakingOutline_"] {
+    animation: ib-ping 0.2s cubic-bezier(0.2, 0.9, 0.2, 1) 1;
+  }
+
+  :root:not(.reduce-motion) [class*="rtcConnectionStatusConnected_"] {
+    animation: ib-label 0.4s steps(1) 1;
   }
 }
