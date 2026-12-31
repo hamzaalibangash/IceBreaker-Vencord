@@ -42,16 +42,13 @@ The large wordmark in the startup sequence is drawn, so changing `--ib-name` doe
 ## Motion
 
 - **Launch:** the ice takes a hit, cracks and shatters into four shards.
-- **Opening a channel:** the messages arrive one after another, from the bottom up, each behind a beam of light, and light sweeps across the channel's row.
-- **New messages:** each one slides in behind the same beam.
-- **Coming back to Discord:** a band of light scans down the whole window and traffic passes through the city.
-- **Scrolling:** the two rows of the city slide at different speeds.
+- **Opening a channel:** the latest messages arrive one after another, from the bottom up, each behind a beam of light, and light sweeps across the channel's row.
+- **New messages:** a beam crosses each one as it lands. Your own get theirs when they are delivered.
+- **Coming back to Discord:** after 20 seconds or more away, a band of light scans down the whole window and traffic passes through the city.
 - **Hovering:** messages light up from the left, server keys grow and glow, channel and member names lean over, and a glint crosses filled buttons.
-- **Clicking:** servers, buttons and reactions press in, and adding a reaction fires a ring.
+- **Clicking:** servers, buttons and reactions press in. Reactions you have added fire a ring.
 - **Menus:** items file in one by one.
-- **Message box:** a current runs along the top edge when you click into it, and traffic passes again.
-- **Things that need you:** unread badges land hard and the New line docks from the right.
-- **Voice:** a ring closes on whoever starts speaking.
+- **Unread servers:** badges land hard.
 
 Nothing loops, so the theme does no animation work while Discord sits idle. All animation turns off with Reduced Motion, in Discord or in your system settings.
 
