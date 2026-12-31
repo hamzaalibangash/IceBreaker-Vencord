@@ -1,7 +1,7 @@
 /**
  * @name Icebreaker
  * @description A cyberdeck cut from black ice. Red is the chassis, cyan is live, amber needs you.
- * @version 3.0.0
+ * @version 3.1.0
  * @author Hamza Ali
  */
 
@@ -52,7 +52,7 @@
 
   /* Motion */
   --ib-boot: 2.4s;          /* length of the startup sequence. 0s skips it */
-  --ib-city: 0.6;           /* strength of the skyline and traffic. 0 hides both */
+  --ib-city: 0.8;           /* strength of the skyline and traffic. 0 hides both */
   --ib-boot-log: "deck power ........ ok\A neural link ....... ok\A tracing route ..... 6 hops\A ice broken. you're in.";
 }
 
@@ -814,8 +814,9 @@ foreignObject[mask*="svg-mask-avatar"] img {
   background-repeat: no-repeat;
 }
 
-/* Discord fades the bottom of the chat to a flat colour, which hides the city */
-[class*="chatGradient_"] {
+/* Discord fades the bottom of the chat to a flat colour, which hides the city.
+   It has three versions of that fade, all sharing this class. */
+[class*="chatGradientBase_"] {
   display: none !important;
 }
 
@@ -844,6 +845,47 @@ img[class*="avatar_"][class*="clickable_"]:hover {
   border-radius: 10px 0 10px 0 !important;
 }
 
+/* --- Hover: the thing under the pointer lights up ----------------------------- */
+
+[class*="message_"][class*="cozy_"]:not([class*="mentioned_"], [class*="replying_"]):hover,
+[class*="message_"][class*="compact_"]:not([class*="mentioned_"], [class*="replying_"]):hover {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ib-cyan) 15%, transparent), transparent 65%) !important;
+  box-shadow: inset 3px 0 var(--ib-cyan);
+}
+
+/* Server keys grow and glow. Discord clips them to their box, so let them out */
+[class*="guilds_"] foreignObject {
+  overflow: visible;
+}
+
+[data-list-item-id^="guildsnav___"]:hover {
+  scale: 1.12;
+}
+
+[data-list-item-id^="guildsnav___"]:hover [class*="childWrapper_"],
+[data-list-item-id^="guildsnav___"]:hover > img {
+  box-shadow: 0 0 calc(16px * var(--ib-glow)) color-mix(in srgb, var(--ib-cyan) 65%, transparent);
+}
+
+[class*="membersWrap_"] [class*="member_"] {
+  transition: translate 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[class*="membersWrap_"] [class*="member_"]:hover {
+  translate: -6px 0;
+  box-shadow: inset -3px 0 var(--ib-cyan);
+}
+
+[class*="imageWrapper_"]:hover {
+  outline: 2px solid var(--ib-cyan);
+  outline-offset: 2px;
+}
+
+/* Terminal caret where the client supports it */
+[class*="slateTextArea_"] {
+  caret-shape: block;
+}
+
 /* --- Touch: keys press in, channel names lean toward the pointer ---------------- */
 
 [data-list-item-id^="guildsnav___"],
@@ -855,7 +897,7 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 [data-list-item-id^="guildsnav___"]:active,
 [class*="lookFilled_"]:active,
 [class*="reactions_"] [class*="reaction_"]:active {
-  scale: 0.9;
+  scale: 0.84;
 }
 
 [class*="sidebarList_"] [class*="link_"] [class*="name_"] {
@@ -863,7 +905,7 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 }
 
 [class*="sidebarList_"] [class*="link_"]:hover [class*="name_"] {
-  translate: 4px 0;
+  translate: 8px 0;
 }
 
 /* Voice: whoever is speaking lights up */
@@ -874,6 +916,11 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 /* --- Keyframes -------------------------------------------------------------- */
 
 @keyframes ib-traffic {
+  from { opacity: calc(var(--ib-city) * 1.3); translate: 100vw 0; }
+  to   { opacity: calc(var(--ib-city) * 1.3); translate: -1400px 0; }
+}
+
+@keyframes ib-traffic-again {
   from { opacity: calc(var(--ib-city) * 1.3); translate: 100vw 0; }
   to   { opacity: calc(var(--ib-city) * 1.3); translate: -1400px 0; }
 }
@@ -946,15 +993,43 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 }
 
 @keyframes ib-transmit {
-  0%   { opacity: 0; translate: -18px 0; }
-  45%  { opacity: 1; translate: 4px 0; }
-  60%  { opacity: 0.4; }
+  0%   { opacity: 0; translate: -56px 0; }
+  60%  { opacity: 1; translate: 5px 0; }
   100% { opacity: 1; translate: none; }
 }
 
-@keyframes ib-unfold {
-  from { opacity: 0; translate: 0 -8px; }
+/* The beam that writes each message as it arrives */
+@keyframes ib-beam {
+  0%   { opacity: 0.75; translate: -100% 0; }
+  70%  { opacity: 0.5; }
+  100% { opacity: 0; translate: 260% 0; }
+}
+
+@keyframes ib-sweep-row {
+  from { opacity: 1; translate: -100% 0; }
+  to   { opacity: 0; translate: 100% 0; }
+}
+
+@keyframes ib-sweep-screen {
+  0%   { opacity: 0; translate: 0 -140px; }
+  15%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; translate: 0 100vh; }
+}
+
+@keyframes ib-ring {
+  from { opacity: 1; scale: 1; }
+  to   { opacity: 0; scale: 1.7 2.1; }
+}
+
+@keyframes ib-item {
+  from { opacity: 0; translate: -18px 0; }
   to   { opacity: 1; translate: none; }
+}
+
+@keyframes ib-unfold {
+  from { opacity: 0; translate: 0 -14px; scale: 0.92; }
+  to   { opacity: 1; translate: none; scale: 1; }
 }
 
 @keyframes ib-open-modal {
@@ -1072,6 +1147,21 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     animation: ib-power-row 0.32s linear 1;
   }
 
+  :root:not(.reduce-motion) [class*="sidebarList_"] [class*="modeSelected_"] [class*="link_"] {
+    position: relative;
+    overflow: clip;
+  }
+
+  :root:not(.reduce-motion) [class*="sidebarList_"] [class*="modeSelected_"] [class*="link_"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--ib-cyan) 88%, #fff);
+    animation: ib-sweep-row 0.55s cubic-bezier(0.3, 0.1, 0.3, 1) 1;
+  }
+
   /* 4. The screen tunes in, and the channel name decrypts */
   :root:not(.reduce-motion) [class*="chatContent_"] {
     animation: ib-tune-in 0.26s cubic-bezier(0.7, 0, 0.2, 1) 1;
@@ -1094,10 +1184,24 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     animation: ib-decrypt 0.5s steps(1) 1;
   }
 
-  /* 5. The newest message transmits in. Discord keeps a spacer after it, so
-     this covers the last two places. The older one has already played. */
-  :root:not(.reduce-motion) li[id^="chat-messages-"]:nth-last-child(-n + 2) {
-    animation: ib-transmit 0.28s linear 1;
+  /* 5. Messages transmit in behind a beam of light. Discord keeps its chat pane
+     when you switch channel but builds new messages, so this is also the channel
+     change: the last few arrive one after another, from the bottom up. */
+  :root:not(.reduce-motion) li[id^="chat-messages-"]:nth-last-child(-n + 14) {
+    --wait: calc((sibling-count() - sibling-index()) * 28ms);
+    animation: ib-transmit 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wait, 0s) 1 backwards;
+  }
+
+  :root:not(.reduce-motion) li[id^="chat-messages-"]:nth-last-child(-n + 14)::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 38%;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ib-cyan) 55%, transparent) 92%, #fff);
+    animation: ib-beam 0.55s cubic-bezier(0.3, 0.2, 0.4, 1) var(--wait, 0s) 1;
   }
 
   /* 6. Composer: a current runs along the top edge when you start typing */
@@ -1107,10 +1211,10 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     top: -1px;
     left: 0;
     right: var(--ib-cut);
-    height: 2px;
+    height: 3px;
     pointer-events: none;
     opacity: 0;
-    background: linear-gradient(90deg, transparent, var(--ib-cyan) 80%, #fff);
+    background: linear-gradient(90deg, transparent, var(--ib-cyan) 60%, #fff);
     transform-origin: left;
     animation: ib-trace 0.5s cubic-bezier(0.4, 0, 0.3, 1) 1;
   }
@@ -1149,9 +1253,32 @@ img[class*="avatar_"][class*="clickable_"]:hover {
     animation: ib-label 0.4s steps(1) 1;
   }
 
-  /* Also runs when a channel opens */
+  /* A band of light scans down the whole deck */
+  :root:not(.reduce-motion) [class*="base_"] > [class*="bar_"]::before {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--ib-cyan) 20%, transparent) 97%, var(--ib-cyan) 97%);
+  }
+
+  :root.app-focused:not(.reduce-motion) [class*="base_"] > [class*="bar_"]::before {
+    animation: ib-sweep-screen 0.8s cubic-bezier(0.4, 0, 0.6, 1) 1;
+  }
+
+  /* Traffic */
   :root.app-focused:not(.reduce-motion) [class*="chatContent_"]::after {
     animation: ib-traffic 5s linear 1;
+  }
+
+  /* Same pass under a second name, so clicking into the chat restarts it */
+  :root.app-focused:not(.reduce-motion) [class*="chatContent_"]:focus-within::after {
+    animation-name: ib-traffic-again;
   }
 
   /* 9. The city: near towers rise, and both rows slide as you scroll */
@@ -1182,5 +1309,41 @@ img[class*="avatar_"][class*="clickable_"]:hover {
 
   :root:not(.reduce-motion) [class*="rtcConnectionStatusConnected_"] {
     animation: ib-label 0.4s steps(1) 1;
+  }
+
+  /* 12. Reactions fire a ring when you add one */
+  :root:not(.reduce-motion) [class*="reactions_"] [class*="reactionMe_"]:hover {
+    position: relative;
+  }
+
+  :root:not(.reduce-motion) [class*="reactions_"] [class*="reactionMe_"]:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ib-cyan);
+    opacity: 0;
+    pointer-events: none;
+    animation: ib-ring 0.45s cubic-bezier(0.1, 0.7, 0.3, 1) 1;
+  }
+
+  /* 13. Menu items file in one after another */
+  :root:not(.reduce-motion) [class*="menu_"][role="menu"] [role^="menuitem"] {
+    animation: ib-item 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) calc(min(sibling-index(), 10) * 18ms) 1 backwards;
+  }
+
+  /* 14. A glint crosses filled buttons on hover */
+  :root:not(.reduce-motion) [class*="lookFilled_"]:hover {
+    position: relative;
+    overflow: clip;
+  }
+
+  :root:not(.reduce-motion) [class*="lookFilled_"]:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(118deg, transparent 35%, rgb(255 255 255 / 0.85) 50%, transparent 65%);
+    animation: ib-sweep-row 0.45s ease-out 1;
   }
 }
